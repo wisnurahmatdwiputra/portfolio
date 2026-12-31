@@ -25,7 +25,7 @@ html[lang="en"] [lang="id"], html[lang="id"] [lang="en"] { display: none; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4 { font-family: var(--head); line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; }
-h2 { font-size: 46px; font-weight: 700; letter-spacing: -.032em; margin-bottom: 40px; }
+h2 { font-size: 40px; font-weight: 700; letter-spacing: -.032em; margin-bottom: 32px; }
 #project h2, #pengalaman h2, #sertifikat h2, #lapangan h2 { display: flex; align-items: center; gap: 28px; }
 #project h2::after, #pengalaman h2::after, #sertifikat h2::after, #lapangan h2::after { content: ""; flex: 1; height: 18px; margin-top: 8px; background: radial-gradient(circle at 9px 9px, transparent 4px, var(--trace) 4.5px 8.5px, transparent 9px), linear-gradient(var(--trace), var(--trace)) 17px 7.5px / 100% 3px no-repeat; }
 #project { --trace: var(--orange); }
@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); border-radius: 6px; }
 .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
-main > section { padding-block: 112px; }
+main > section { padding-block: 84px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 20; background: #fff; padding: 10px 16px; }
 
@@ -92,10 +92,9 @@ h1 span { display: block; }
 .plate dd { font-weight: 600; }
 .big { font-size: 25px; line-height: 1.45; letter-spacing: -.012em; }
 .about p + p { margin-top: 20px; color: var(--muted); }
-main > .about + section { padding-top: 0; }
 
 /* Project: satu utama, delapan lainnya sama ukuran dan sejajar */
-.projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 28px; }
+.projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
 .project .open { display: block; width: 100%; overflow: hidden; border-radius: 8px; }
 .project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint); }
 .project .open:hover img { filter: brightness(.92); }
@@ -104,7 +103,7 @@ main > .about + section { padding-top: 0; }
 .project .tech { width: fit-content; margin-top: 14px; padding: 3px 10px; border-radius: 5px; background: #ffe6a3; font-size: 14.5px; font-weight: 500; }
 .project .open:hover + .text h3 { color: var(--blue); }
 .project.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; background: var(--orange); border-radius: 8px; overflow: hidden; }
-.project.lead > .open { position: relative; min-height: 520px; border-radius: 0; }
+.project.lead > .open { position: relative; min-height: 420px; border-radius: 0; }
 .project.lead img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
 .project.lead .text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px 52px; }
 .project.lead h3 { margin: 0; font-size: 42px; font-weight: 700; line-height: 1.06; letter-spacing: -.035em; }
@@ -161,6 +160,22 @@ main > .about + section { padding-top: 0; }
 .entry ul { margin-top: 10px; padding-left: 18px; font-size: 16px; color: var(--soft); }
 .entry li + li { margin-top: 4px; }
 .entry li::marker { color: #8fa8bf; }
+
+.past { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 44px; padding-top: 40px; border-top: 1px solid #cfdbe6; }
+.past .group { position: static; margin-bottom: 20px; }
+.past .entry { grid-template-columns: 1fr; gap: 2px; }
+.past .entry + .entry { margin-top: 24px; }
+.past .entry h4 { font-size: 18px; }
+.past .role { margin-top: 3px; font-size: 16px; line-height: 1.5; }
+.past .when { padding: 0; text-align: left; font-size: 15px; }
+.past .entry > div { order: 0; }
+.past summary { width: fit-content; padding: 6px 0; font-size: 15px; font-weight: 500; color: var(--blue); cursor: pointer; }
+.past summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.past .entry ul { margin-top: 2px; }
+
+.projects.short > .project:nth-last-child(-n+4) { display: none; }
+.more { margin-top: 40px; text-align: center; }
+.more .btn[hidden] { display: none; }
 
 /* Keahlian: panel MCB */
 #keahlian { background: var(--blue) var(--pcb-blue) right -40px top -200px / 680px no-repeat; color: #fff; }
@@ -293,6 +308,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; border-radius: 8px; 
   .plate > div:nth-last-child(2) { border: 0; }
   .block { grid-template-columns: 1fr; gap: 24px; }
   .group { position: static; }
+  .past { grid-template-columns: 1fr 1fr; }
   .bar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 24px 16px; background: #fff; border-bottom: 1px solid var(--line); }
   .bar nav.open { display: flex; }
   .bar nav a { padding: 13px 0; font-size: 19px; border-bottom: 1px solid var(--line); }
@@ -314,8 +330,8 @@ dialog .close { position: absolute; top: 14px; right: 14px; border-radius: 8px; 
   body { font-size: 16.5px; }
   .wrap { width: calc(100% - 40px); }
   .bar { padding-inline: 20px; }
-  main > section { padding-block: 64px; }
-  h2 { font-size: 35px; margin-bottom: 28px; }
+  main > section { padding-block: 52px; }
+  h2 { font-size: 32px; margin-bottom: 24px; }
   main > .hero { display: flex; flex-direction: column; min-height: 0; }
   main > .hero::before { width: 100%; height: 270px; background-position: right -150px top 20px; background-size: 380px; }
   h1 { position: relative; left: 0; bottom: 0; order: 0; padding: 40px 20px 0; font-size: clamp(46px, 14.2vw, 88px); line-height: .98; }
@@ -356,6 +372,9 @@ dialog .close { position: absolute; top: 14px; right: 14px; border-radius: 8px; 
   .entry { grid-template-columns: 1fr; gap: 3px; }
   .entry > div { order: 0; }
   .when { text-align: left; }
+  .past { grid-template-columns: 1fr; gap: 36px; margin-top: 32px; padding-top: 32px; }
+  .past summary { padding: 10px 0; }
+  .more { margin-top: 32px; }
   .entry + .entry { margin-top: 28px; }
   .box { padding: 22px 12px 16px; }
   .rail { gap: 4px; }
