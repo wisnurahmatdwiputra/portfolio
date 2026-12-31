@@ -262,32 +262,6 @@ document.querySelectorAll("[data-open]").forEach(b =>
   arms(false); idle();
 })();
 
-/* ---------- Panel MCB: satu saklar menyala, isinya tampil ---------- */
-const tabs = [...document.querySelectorAll(".mcb")];
-function flip(tab, focus) {
-  tabs.forEach(t => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", String(on));
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute("aria-controls")).hidden = !on;
-  });
-  if (focus) tab.focus();
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => flip(t));
-  t.addEventListener("keydown", e => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (step) { e.preventDefault(); flip(tabs[(i + step + tabs.length) % tabs.length], true); }
-  });
-});
-flip(tabs[0]);
-
-/* ---------- Strip foto lapangan ---------- */
-document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => {
-  const strip = document.querySelector(".gallery");
-  strip.scrollBy({ left: Number(b.dataset.scroll) * strip.clientWidth * .7, behavior: "smooth" });
-}));
-
 /* ---------- Foto lapangan dan sertifikat ---------- */
 let set = [], now = 0;
 function showPhoto(i) {
@@ -328,33 +302,6 @@ const watcher = new IntersectionObserver(entries => entries.forEach(e => {
 }), { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("main > section").forEach(sec => watcher.observe(sec));
 
-/* ---------- Strip foto bisa ditarik dengan mouse ---------- */
-(function () {
-  const strip = document.querySelector(".gallery");
-  let from = null;
-  strip.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse" && e.button === 0) from = { x: e.clientX, left: strip.scrollLeft };
-  });
-  addEventListener("pointermove", e => {
-    if (!from) return;
-    const dx = e.clientX - from.x;
-    if (Math.abs(dx) > 6) strip.classList.add("drag");
-    if (strip.classList.contains("drag")) strip.scrollLeft = from.left - dx;
-  });
-  addEventListener("pointerup", () => {
-    from = null;
-    setTimeout(() => strip.classList.remove("drag"), 0);
-  });
-})();
-
-/* Project: empat terakhir disembunyikan sampai tombolnya ditekan */
-{
-  const list = document.querySelector(".projects"), more = $("moreProjects");
-  list.classList.add("short");
-  more.hidden = false;
-  more.addEventListener("click", () => {
-    list.classList.remove("short");
-    more.hidden = true;
-    cards[cards.length - 4].querySelector(".open").focus({ preventScroll: true });
-  });
-}
+/* ---------- Tombol WhatsApp di HP: disembunyikan saat bagian Kontak terlihat ---------- */
+new IntersectionObserver(entries => $("waBar").classList.toggle("off", entries[0].isIntersecting || entries[0].boundingClientRect.top < 0))
+  .observe($("kontak"));
