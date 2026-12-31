@@ -60,16 +60,36 @@ function textOf(el) {
 }
 
 /* ---------- Bahasa ---------- */
+/* Teks untuk pembaca layar ikut berganti bahasa. Foto memakai keterangannya, project memakai judulnya. */
+function translateLabels() {
+  [["alt", "altId"], ["aria-label", "labelId"]].forEach(([attr, key]) =>
+    document.querySelectorAll(key === "altId" ? "[data-alt-id]" : "[data-label-id]").forEach(el => {
+      el.dataset.en = el.dataset.en || el.getAttribute(attr);
+      el.setAttribute(attr, isId() ? el.dataset[key] : el.dataset.en);
+    }));
+  document.querySelectorAll(".project").forEach(card => {
+    const title = textOf(card.querySelector("h3"));
+    card.querySelector("img").alt = title;
+    card.querySelector(".open").setAttribute("aria-label", title);
+  });
+  document.querySelectorAll(".gallery figure").forEach(f => {
+    const caption = textOf(f.querySelector("figcaption"));
+    f.querySelector("img").alt = caption;
+    f.querySelector(".zoom").setAttribute("aria-label", caption);
+  });
+}
 function setLang(lang) {
   root.lang = lang;
   try { localStorage.setItem("portfolio-lang", lang); } catch (e) {}
   document.querySelectorAll("[data-set]").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.set === lang)));
+  translateLabels();
 }
 document.querySelectorAll("[data-set]").forEach(b =>
   b.addEventListener("click", () => setLang(b.dataset.set)));
 document.querySelectorAll("[data-set]").forEach(b =>
   b.setAttribute("aria-pressed", String(b.dataset.set === root.lang)));
+translateLabels();
 
 /* ---------- Menu HP ---------- */
 const menu = document.querySelector(".menu"), nav = $("nav");
@@ -122,7 +142,7 @@ function openProject(card) {
   ].filter(l => l[0]);
   $("pdActions").replaceChildren(...links.map(([href, label], n) => {
     const a = document.createElement("a");
-    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.className = n ? "btn line" : "btn dark"; a.textContent = label;
+    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.className = n ? "btn" : "btn solid"; a.textContent = label;
     return a;
   }));
   /* Project web: gambar layar tampil utuh, gambar tambahan di bawahnya */
@@ -142,7 +162,24 @@ function openProject(card) {
   box.scrollTop = 0;
 }
 const cards = [...document.querySelectorAll(".project")];
-function stepProject(n) { openProject(cards[(cards.indexOf(shown) + n + cards.length) % cards.length]); }
+/* Tombol sebelumnya/berikutnya mengikuti project yang sedang tampil */
+function stepProject(n) {
+  const visible = cards.filter(c => !c.hidden), list = visible.includes(shown) ? visible : cards;
+  openProject(list[(list.indexOf(shown) + n + list.length) % list.length]);
+}
+
+/* ---------- Saring project, bidangnya ditulis di data-field pada tiap kartu ---------- */
+const filters = [...document.querySelectorAll("[data-filter]")];
+filters.forEach(b => b.addEventListener("click", () => {
+  const field = b.dataset.filter;
+  filters.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll("[data-field]").forEach(c => { c.hidden = !!field && !c.dataset.field.split(" ").includes(field); });
+  document.querySelectorAll(".projects").forEach(g => {
+    const n = g.querySelectorAll(".project:not([hidden])").length;
+    g.hidden = !n;
+    g.classList.toggle("single", n === 1);
+  });
+}));
 document.querySelectorAll("[data-project]").forEach(b =>
   b.addEventListener("click", () => stepProject(Number(b.dataset.project))));
 $("projectDialog").addEventListener("keydown", e => {
@@ -151,8 +188,6 @@ $("projectDialog").addEventListener("keydown", e => {
 });
 document.querySelectorAll(".project").forEach(card => {
   card.querySelectorAll(".open").forEach(b => b.addEventListener("click", () => openProject(card)));
-  const photo = card.querySelector("button.open:not(.link)");
-  photo.setAttribute("aria-label", card.querySelector("img").alt);
 });
 
 document.querySelectorAll("[data-open]").forEach(b =>
@@ -274,7 +309,6 @@ function showPhoto(i) {
 document.querySelectorAll(".gallery, .certs").forEach(group => {
   const items = [...group.querySelectorAll(".zoom")];
   items.forEach((b, i) => {
-    if (!b.querySelector(".cap")) b.setAttribute("aria-label", b.querySelector("img").alt);
     b.addEventListener("click", () => { set = items; showPhoto(i); $("photoDialog").showModal(); });
   });
 });
@@ -298,7 +332,7 @@ $("contactForm").addEventListener("submit", e => {
 const navLinks = [...nav.querySelectorAll("a")];
 const watcher = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) navLinks.forEach(a =>
-    a.toggleAttribute("aria-current", a.hash === "#" + e.target.id));
+    a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
 }), { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("main > section").forEach(sec => watcher.observe(sec));
 

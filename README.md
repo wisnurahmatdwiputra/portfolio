@@ -9,13 +9,22 @@ Personal portfolio of an Electrical Engineering graduate (Universitas Tadulako) 
 - Eleven projects with detail pop-ups, including two web dashboards
 - Work and campus experience, achievements and certifications
 - English and Indonesian versions
-- CV and PDF portfolio in English and Indonesian
+- Project filter by field (set in `data-field` on each project card)
+- CV in English and Indonesian, PDF portfolio in Indonesian
 - Line tracer robot simulation based on the published paper
 - Contact form that opens WhatsApp
 
 ## Built with
 
 HTML, CSS and JavaScript, hosted on GitHub Pages.
+
+## Structure
+
+- `index.html`: all content. Every text is written twice, `lang="en"` and `lang="id"`; the page shows one of them
+- `style.css`: colors, spacing and font are set in `:root` at the top, then one block per section in page order
+- `script.js`: language switch, project details, robot simulation, photo viewer and contact form
+
+After editing `style.css` or `script.js`, raise the `?v=` number in `index.html` (and `404.html` for the stylesheet) so visitors get the new file.
 
 ## Adding project details
 
