@@ -346,3 +346,15 @@ document.querySelectorAll("main > section").forEach(sec => watcher.observe(sec))
     setTimeout(() => strip.classList.remove("drag"), 0);
   });
 })();
+
+/* Project: empat terakhir disembunyikan sampai tombolnya ditekan */
+{
+  const list = document.querySelector(".projects"), more = $("moreProjects");
+  list.classList.add("short");
+  more.hidden = false;
+  more.addEventListener("click", () => {
+    list.classList.remove("short");
+    more.hidden = true;
+    cards[cards.length - 4].querySelector(".open").focus({ preventScroll: true });
+  });
+}
