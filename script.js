@@ -145,6 +145,16 @@ function openProject(card) {
     a.href = href; a.target = "_blank"; a.rel = "noopener"; a.className = n ? "btn" : "btn solid"; a.textContent = label;
     return a;
   }));
+  const copy = document.createElement("button");
+  copy.type = "button"; copy.className = "btn"; copy.textContent = id ? "Salin link" : "Copy link";
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copy.textContent = id ? "Link tersalin" : "Link copied";
+    } catch (e) { prompt(id ? "Salin link ini:" : "Copy this link:", location.href); }
+  });
+  $("pdActions").append(copy);
+  history.replaceState(null, "", "#project-" + card.dataset.key);
   /* Project web: gambar layar tampil utuh, gambar tambahan di bawahnya */
   document.querySelector(".pd").classList.toggle("screen", !!data.shots);
   $("pdShots").replaceChildren(...(data.shots || []).map(([src, cap]) => {
@@ -192,6 +202,15 @@ document.querySelectorAll(".project").forEach(card => {
 
 document.querySelectorAll("[data-open]").forEach(b =>
   b.addEventListener("click", () => openProject(document.querySelector('[data-key="' + b.dataset.open + '"]'))));
+
+/* ---------- Link langsung ke project, contoh: #project-gas ---------- */
+function openFromLink() {
+  const card = cards.find(c => location.hash === "#project-" + c.dataset.key);
+  if (card) openProject(card);
+}
+$("projectDialog").addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+addEventListener("hashchange", openFromLink);
+openFromLink();
 
 /* ---------- Simulasi robot, mengikuti denah dan diagram alir di jurnal ---------- */
 (function () {

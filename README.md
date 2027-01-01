@@ -1,34 +1,42 @@
 # Portfolio | Wisnu Rahmat Dwi Putra
 
-Personal portfolio of an Electrical Engineering graduate (Universitas Tadulako) focused on Embedded Systems, IoT, Maintenance and Instrumentation.
+[![Check site](https://github.com/wisnurahmatdwiputra/portfolio/actions/workflows/check.yml/badge.svg)](https://github.com/wisnurahmatdwiputra/portfolio/actions/workflows/check.yml)
 
-**Live site:** https://wisnurahmatdwiputra.github.io/portfolio/
+Electrical engineer in Jakarta, Indonesia. Embedded systems, IoT, electrical maintenance and solar power installation.
 
-## Contents
+**[Open the live site](https://wisnurahmatdwiputra.github.io/portfolio/)**
 
-- Eleven projects with detail pop-ups, including two web dashboards
-- Work and campus experience, achievements and certifications
-- English and Indonesian versions
-- Project filter by field (set in `data-field` on each project card)
-- CV in English and Indonesian, PDF portfolio in Indonesian
-- Line tracer robot simulation based on the published paper
-- Contact form that opens WhatsApp
+[![Portfolio preview](og-image.jpg)](https://wisnurahmatdwiputra.github.io/portfolio/)
 
-## Built with
+## What you can try
 
-HTML, CSS and JavaScript, hosted on GitHub Pages.
+- **Line tracer robot simulation.** Choose a target and watch the robot scan, pick up and deliver the package. The arena and work sequence follow the [published paper](https://doi.org/10.54757/fs.v15i1.752).
+- **Eleven projects** with a filter and detail pop-ups. Each project has its own link, for example [`#project-hydroponic`](https://wisnurahmatdwiputra.github.io/portfolio/#project-hydroponic).
+- **English and Indonesian**, for every text on the page.
 
 ## Structure
 
-- `index.html`: all content. Every text is written twice, `lang="en"` and `lang="id"`; the page shows one of them
-- `style.css`: colors, spacing and font are set in `:root` at the top, then one block per section in page order
-- `script.js`: language switch, project details, robot simulation, photo viewer and contact form
+| Path | Contents |
+| --- | --- |
+| `index.html` | All content. Every text is written twice, `lang="en"` and `lang="id"`; the page shows one of them |
+| `style.css` | Colors, spacing and font in `:root` at the top, then one block per section in page order |
+| `script.js` | Language switch, project details, robot simulation, photo viewer and contact form |
+| `404.html` | Page for wrong addresses |
+| `project/` | Project photos and screenshots |
+| `foto activity/` | Field work and competition photos |
+| `sertifikat/` | Certificates, with personal data covered |
+| `tools/check_site.py` | Finds missing files, missing translations and broken links |
 
-After editing `style.css` or `script.js`, raise the `?v=` number in `index.html` (and `404.html` for the stylesheet) so visitors get the new file.
+Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages.
 
-## Adding project details
+## Editing
 
-Open `script.js`, find `PROJECT_DETAILS` and fill in the problem, role, components, test results, GitHub link or video link. Empty fields are not shown on the page.
+1. Run `git pull` first, so changes made on github.com are not lost.
+2. Edit, then open the page with `python -m http.server` and visit `http://localhost:8000`.
+3. Run `python tools/check_site.py`. GitHub runs the same check after every push.
+4. After editing `style.css` or `script.js`, raise the `?v=` number in `index.html` (and in `404.html` for the stylesheet) so visitors get the new file.
+
+To add project details, open `script.js`, find `PROJECT_DETAILS` and fill in the problem, role, components, test results, GitHub link or video link. Empty fields are not shown on the page.
 
 ## Contact
 
