@@ -12,10 +12,14 @@ Electrical engineer in Jakarta, Indonesia. Embedded systems, IoT, electrical mai
 
 - **Line tracer robot simulation.** Choose a target and watch the robot scan, pick up and deliver the package. The arena and work sequence follow the [published paper](https://doi.org/10.54757/fs.v15i1.752).
 - **30-second summary** for recruiters, ready to copy, and a **QR Code** to share the portfolio.
-- **Three case studies**: the line tracer robot, the Wizzy dashboard and the Altech_Store ordering website.
+- **Journey timeline.** Choose a year to see what happened and jump to the details.
+- **Presentation mode.** The portfolio as full-screen slides, for interviews. Use the arrow keys.
+- **Appearance.** Choose the color, light or dark mode, and turn animation off.
+- **Six case studies**, three of them with a short piece of the real code. The line tracer robot is laid out like a magazine story.
 - **Skills linked to projects.** Press a skill to see the projects that use it.
 - **Eleven projects** with a filter, search and detail pop-ups. Each project has its own link, for example [`#project-hydroponic`](https://wisnurahmatdwiputra.github.io/portfolio/#project-hydroponic).
-- **Quick search** with `Ctrl+K` or `/`, and **light and dark mode**.
+- **Photo slides** you can swipe, drag or step through, and an **up and down control** that moves between sections.
+- **Quick search** with `Ctrl+K` or `/`.
 - **English and Indonesian**, for every text on the page.
 
 ## Structure

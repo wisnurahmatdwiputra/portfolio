@@ -9,6 +9,9 @@
      features   : fitur utama
      shots      : gambar tambahan [[file, teks], ...]
      story      : studi kasus, daftar { h: judul, t: isi }
+     code       : cuplikan program { text, note }. Jangan sertakan kata sandi atau kunci
+     figures    : angka besar [[angka, teks], ...]. Kalau diisi, rinciannya tampil bergaya majalah
+     quote      : satu kalimat besar di bawah angka (hanya gaya majalah)
      paper      : link jurnal
      github     : link repo        video : link video demo
    Teks dua bahasa: { en: "...", id: "..." }
@@ -34,6 +37,11 @@ const PROJECT_DETAILS = {
                           id: "Baterai yang lebih besar agar robot bekerja lebih lama, dan navigasi yang lebih mudah menyesuaikan kondisi." } }],
                  components: { en: "GM65 scanner, 8 line sensors, 4 DC motors, mecanum wheels, stepper motor, 2 servos, 16x2 LCD, LiPo battery",
                                id: "Scanner GM65, 8 sensor garis, 4 motor DC, roda mecanum, motor stepper, 2 servo, LCD 16x2, baterai LiPo" },
+                 figures: [["15–25 cm", { en: "QR Code reading distance", id: "Jarak baca QR Code" }],
+                           [">98%", { en: "Servo accuracy", id: "Akurasi servo" }],
+                           ["9 V", { en: "Lowest voltage for the stepper", id: "Tegangan terendah stepper" }],
+                           ["5", { en: "Delivery targets, A to E", id: "Tujuan pengantaran, A sampai E" }]],
+                 quote: { en: "Every package carries its own address.", id: "Setiap paket membawa alamatnya sendiri." },
                  paper: "https://doi.org/10.54757/fs.v15i1.752", github: "", video: "" },
   wizzy:       { problem: "", role: "",
                  story: [
@@ -74,13 +82,86 @@ const PROJECT_DETAILS = {
                          ["project/altech-admin.jpg", { en: "Admin dashboard", id: "Dashboard admin" }]],
                  note: { en: "Screenshots show sample data.", id: "Data pada gambar hanya contoh." }, result: "", github: "", video: "" },
   threephase:  { problem: "", role: "", components: "", result: "", github: "", video: "" },
-  hydroponic:  { problem: "", role: "", components: "", result: "", github: "", video: "" },
+  hydroponic: { problem: "", role: "",
+                 story: [
+                   { h: { en: "Goal", id: "Tujuan" },
+                     t: { en: "Keep the nutrient level in the water right without checking it by hand all the time.",
+                          id: "Menjaga kadar nutrisi di air tetap sesuai tanpa harus dicek manual terus-menerus." } },
+                   { h: { en: "How it works", id: "Cara kerja" },
+                     t: { en: "The TDS sensor is read many times and the median value is used, so a single wrong reading has little effect. Fuzzy Logic sorts the result into low, normal or enough.",
+                          id: "Sensor TDS dibaca berulang kali, lalu diambil nilai tengahnya supaya satu bacaan yang meleset tidak berpengaruh besar. Fuzzy Logic mengelompokkan hasilnya menjadi kurang, normal, atau cukup." } },
+                   { h: { en: "What it controls", id: "Yang dikendalikan" },
+                     t: { en: "Fuzzy Logic sets how many minutes the pumps run, up to 10. Pump A and pump B each take half of that time.",
+                          id: "Fuzzy Logic menentukan berapa menit pompa menyala, paling lama 10 menit. Pompa A dan pompa B masing-masing mendapat separuh waktunya." } },
+                   { h: { en: "Monitoring", id: "Pemantauan" },
+                     t: { en: "The nutrient status appears on the LCD and in the Blynk app.",
+                          id: "Status nutrisi tampil di LCD dan di aplikasi Blynk." } }],
+                 code: { text: ["// ppm",
+                                "FuzzySet *nutrisi_kurang = new FuzzySet(0, 0, 560, 700);",
+                                "FuzzySet *nutrisi_normal = new FuzzySet(560, 700, 700, 840);",
+                                "FuzzySet *nutrisi_cukup  = new FuzzySet(700, 840, 1000, 1000);",
+                                "",
+                                "nutrisi_kurang1->joinSingle(nutrisi_kurang);",
+                                "lama1->addOutput(lama);",
+                                "",
+                                "nutrisi_cukup3->joinSingle(nutrisi_cukup);",
+                                "mati3->addOutput(mati);"].join("\n"),
+                         note: { en: "The three nutrient levels in ppm and two of the rules: low nutrients run the pumps for a long time, enough nutrients keep them off.",
+                                 id: "Tiga tingkat nutrisi dalam ppm dan dua aturannya: nutrisi kurang membuat pompa menyala lama, nutrisi cukup membuat pompa mati." } },
+                 components: { en: "ESP32, TDS sensor, 3 relay channels, 16x2 LCD, Blynk app",
+                               id: "ESP32, sensor TDS, 3 kanal relay, LCD 16x2, aplikasi Blynk" }, result: "", github: "", video: "" },
   oxygen:      { problem: "", role: "", components: "", result: "", github: "", video: "" },
   gas:         { problem: "", role: "", components: "", result: "", github: "", video: "" },
-  physics:     { problem: "", role: "", components: "", result: "", github: "", video: "" },
+  physics: { problem: "", role: "",
+                 story: [
+                   { h: { en: "Goal", id: "Tujuan" },
+                     t: { en: "Let students measure gravity and acceleration directly from an experiment.",
+                          id: "Membantu siswa mengukur gravitasi dan percepatan langsung dari percobaan." } },
+                   { h: { en: "How it works", id: "Cara kerja" },
+                     t: { en: "The user picks an experiment with a button. A servo releases the ball, the device measures the travel time, then the LCD shows the time and the result. The latest version runs on an ESP32.",
+                          id: "Pengguna memilih percobaan lewat tombol. Servo melepas bola, alat mengukur waktu tempuhnya, lalu LCD menampilkan waktu dan hasilnya. Versi terbarunya memakai ESP32." } },
+                   { h: { en: "Handling false readings", id: "Mencegah salah baca" },
+                     t: { en: "The vibration sensor only counts when it sends at least three pulses within 25 milliseconds, so small shakes are ignored.",
+                          id: "Getaran baru dihitung kalau sensor mengirim sedikitnya tiga pulsa dalam 25 milidetik, jadi goyangan kecil diabaikan." } }],
+                 code: { text: ["// g = 2h / t²",
+                                "gravitasi = (2.0 * tinggiM) / (waktu * waktu);",
+                                "",
+                                "// a = 2s / t²",
+                                "percepatan = (2.0 * s) / (waktu * waktu);"].join("\n"),
+                         note: { en: "The two formulas used: gravity from the drop height, and acceleration from the length of the inclined plane.",
+                                 id: "Dua rumus yang dipakai: gravitasi dari tinggi jatuh, dan percepatan dari panjang bidang miring." } },
+                 components: { en: "ESP32, SW-402 vibration sensor, servo, 3 buttons, 16x2 LCD",
+                               id: "ESP32, sensor getar SW-402, servo, 3 tombol, LCD 16x2" }, result: "", github: "", video: "" },
   stress:      { problem: "", role: "", components: "", result: "", github: "", video: "" },
   windtrainer: { problem: "", role: "", components: "", result: "", github: "", video: "" },
-  aquarium:    { problem: "", role: "", components: "", result: "", github: "", video: "" }
+  aquarium: { problem: "", role: "",
+                 story: [
+                   { h: { en: "Goal", id: "Tujuan" },
+                     t: { en: "Watch the water condition and correct it automatically.",
+                          id: "Memantau kondisi air dan memperbaikinya secara otomatis." } },
+                   { h: { en: "How it works", id: "Cara kerja" },
+                     t: { en: "An ESP32 reads temperature, pH and turbidity. For pH it takes ten readings and averages the six in the middle, so the value is steadier.",
+                          id: "ESP32 membaca suhu, pH, dan kekeruhan. Untuk pH, sepuluh bacaan diambil lalu enam nilai tengahnya dirata-rata supaya hasilnya lebih stabil." } },
+                   { h: { en: "Decision", id: "Pengambilan keputusan" },
+                     t: { en: "Temperature and pH are each split into five levels, which gives 25 Fuzzy Logic rules. The result sets how hard the acid, base, heating and cooling motors work.",
+                          id: "Suhu dan pH masing-masing dibagi lima tingkat, sehingga ada 25 aturan Fuzzy Logic. Hasilnya menentukan seberapa kuat motor asam, basa, pemanas, dan pendingin bekerja." } },
+                   { h: { en: "Monitoring", id: "Pemantauan" },
+                     t: { en: "The readings are sent to Firebase and shown live on a web page.",
+                          id: "Hasil bacaan dikirim ke Firebase dan tampil langsung di halaman web." } }],
+                 code: { text: ["fuzzyTest->setInput(1, suhuC);",
+                                "fuzzyTest->setInput(2, pH);",
+                                "fuzzyTest->fuzzify();",
+                                "",
+                                "float outAsam   = fuzzyTest->defuzzify(1);",
+                                "float outBasa   = fuzzyTest->defuzzify(2);",
+                                "float outPanas  = fuzzyTest->defuzzify(3);",
+                                "float outDingin = fuzzyTest->defuzzify(4);",
+                                "",
+                                "hidupkanPompa(in1, in2, enA, outAsam);"].join("\n"),
+                         note: { en: "Two sensor values go in and four motor strengths come out. The last line drives the acid motor.",
+                                 id: "Dua nilai sensor masuk, empat kekuatan motor keluar. Baris terakhir menjalankan motor asam." } },
+                 components: { en: "ESP32, temperature, pH and turbidity sensors, 6 motor outputs, Firebase",
+                               id: "ESP32, sensor suhu, pH, dan kekeruhan, 6 keluaran motor, Firebase" }, result: "", github: "", video: "" }
 };
 const CONTEXT = {
   ta: { en: "Final-year project, Universitas Tadulako", id: "Tugas akhir, Universitas Tadulako" },
@@ -133,18 +214,31 @@ document.querySelectorAll("[data-set]").forEach(b =>
   b.setAttribute("aria-pressed", String(b.dataset.set === root.lang)));
 translateLabels();
 
-/* ---------- Mode gelap ---------- */
-function setTheme(t) {
-  root.dataset.theme = t;
-  $("theme").setAttribute("aria-pressed", String(t === "dark"));
+/* ---------- Atur tampilan: warna, mode terang/gelap, animasi. Pilihannya diingat di perangkat pengunjung ---------- */
+const LOOK = { color: ["color", "biru"], mode: ["theme", "light"], motion: ["motion", "on"] };
+function setLook(name, value, save) {
+  const key = LOOK[name][0];
+  root.dataset[key] = value;
+  if (save) try { localStorage.setItem("portfolio-" + key, value); } catch (e) {}
+  const radio = document.querySelector('#look input[name="' + name + '"][value="' + value + '"]');
+  if (radio) radio.checked = true;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--deep").trim();
 }
-function toggleTheme() {
-  const t = root.dataset.theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem("portfolio-theme", t); } catch (e) {}
-  setTheme(t);
+Object.keys(LOOK).forEach(name => {
+  const now = root.dataset[LOOK[name][0]], known = document.querySelector('#look input[name="' + name + '"][value="' + now + '"]');
+  setLook(name, known ? now : LOOK[name][1]);
+});
+const toggleTheme = () => setLook("mode", root.dataset.theme === "dark" ? "light" : "dark", true);
+const calm = () => root.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("look").addEventListener("change", e => setLook(e.target.name, e.target.value, true));
+function toggleLook(open) {
+  $("look").hidden = !open;
+  $("lookOpen").setAttribute("aria-expanded", String(open));
+  if (open) toggleMenu(false);
 }
-setTheme(root.dataset.theme);
-$("theme").addEventListener("click", toggleTheme);
+$("lookOpen").addEventListener("click", () => toggleLook($("look").hidden));
+document.addEventListener("click", e => { if (!e.target.closest("#look, #lookOpen")) toggleLook(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("look").hidden) { toggleLook(false); $("lookOpen").focus(); } });
 
 /* ---------- Menu HP ---------- */
 const menu = document.querySelector(".menu"), nav = $("nav");
@@ -171,6 +265,16 @@ function openProject(card) {
   $("pdImage").alt = title;
   $("pdTitle").textContent = title;
   $("pdText").textContent = textOf(card.querySelector(".desc"));
+  /* Gaya majalah: judul besar, angka besar, satu kalimat kutipan */
+  const mag = !!data.figures;
+  document.querySelector(".pd").classList.toggle("mag", mag);
+  $("pdKicker").textContent = mag ? pick(CONTEXT[card.dataset.context]) : "";
+  $("pdQuote").textContent = mag ? pick(data.quote) : "";
+  $("pdFigures").replaceChildren(...(data.figures || []).map(([n, t]) => {
+    const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = pick(t); dd.textContent = n; row.append(dt, dd);
+    return row;
+  }));
 
   const facts = [
     [id ? "Konteks" : "Context", pick(CONTEXT[card.dataset.context])],
@@ -202,6 +306,12 @@ function openProject(card) {
     return li;
   }));
   document.querySelector(".pd").classList.toggle("long", !!data.story);
+  $("pdCode").hidden = !data.code;
+  if (data.code) {
+    const pre = make("pre", data.code.text);
+    pre.tabIndex = 0;   /* bisa digeser dengan keyboard */
+    $("pdCode").replaceChildren(make("h4", id ? "Cuplikan kodenya" : "From the code"), pre, make("p", pick(data.code.note)));
+  }
 
   const ask = id ? "Halo Wisnu, saya ingin bertanya tentang project " + title + "."
                  : "Hello Wisnu, I'd like to ask about your project: " + title + ".";
@@ -241,6 +351,28 @@ function openProject(card) {
   const box = $("projectDialog");
   if (!box.open) box.showModal();
   box.scrollTop = 0;
+}
+/* Foto kartu tumbuh menjadi foto di rincian. Satu gambar tiruan digerakkan di lapisan teratas, sekitar sepertiga detik */
+let growing = null;
+async function growProject(card) {
+  const from = card.querySelector(".open").getBoundingClientRect(), small = card.querySelector(".open img"), big = $("pdImage"), box = $("projectDialog");
+  const move = !calm() && "showPopover" in HTMLElement.prototype;
+  box.classList.toggle("grow", move);
+  openProject(card);
+  if (!move) return;
+  if (growing) growing.cancel();
+  big.style.visibility = "hidden";
+  await Promise.race([big.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]);
+  const to = big.getBoundingClientRect(), fly = document.createElement("img");
+  const at = (r, img, radius) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", objectPosition: getComputedStyle(img).objectPosition, borderRadius: radius });
+  fly.src = big.src; fly.alt = ""; fly.className = "fly"; fly.popover = "manual";
+  document.body.append(fly);
+  fly.showPopover();
+  const run = growing = fly.animate([at(from, small, "16px"), at(to, big, "0px")], { duration: 360, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" });
+  const done = () => { fly.remove(); big.style.visibility = ""; box.removeEventListener("close", stop); if (growing === run) growing = null; };
+  const stop = () => run.cancel();
+  box.addEventListener("close", stop);
+  run.finished.then(done, done);
 }
 const cards = [...document.querySelectorAll(".project")];
 /* Tombol sebelumnya/berikutnya mengikuti project yang sedang tampil */
@@ -285,7 +417,7 @@ function reflow(change) {
   const all = [...document.querySelectorAll(".projects .project")];
   const before = new Map(all.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
   change();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm()) return;
   all.filter(c => !c.hidden).forEach(c => {
     const a = before.get(c), b = c.getBoundingClientRect();
     if (!a) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
@@ -300,7 +432,7 @@ $("projectDialog").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") stepProject(-1);
 });
 document.querySelectorAll(".project").forEach(card => {
-  card.querySelectorAll(".open").forEach(b => b.addEventListener("click", () => openProject(card)));
+  card.querySelectorAll(".open").forEach(b => b.addEventListener("click", () => growProject(card)));
 });
 
 document.querySelectorAll("[data-open]").forEach(b =>
@@ -326,7 +458,6 @@ let sendPackage = () => {};   /* diisi oleh simulasi, dipakai juga oleh konsol *
   const packages = [...document.querySelectorAll("#packages .pkg")];
   const slots = packages.map(p => Number(p.getAttribute("transform").match(/\d+/)[0]));
   const buttons = [...document.querySelectorAll("[data-target]")];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let speed = 1;
   const wait = ms => new Promise(done => setTimeout(done, ms / speed));
   const pos = { ...START }, count = {};
@@ -350,7 +481,7 @@ let sendPackage = () => {};   /* diisi oleh simulasi, dipakai juga oleh konsol *
   function move(to, speed) {
     const from = { ...pos }, goal = { ...pos, ...to };
     const time = Math.max(Math.hypot(goal.x - from.x, goal.y - from.y) / (speed || 170), Math.abs(goal.a - from.a) / 230) * 1000 / speed;
-    if (calm.matches || !time) { Object.assign(pos, goal); draw(); return wait(120); }
+    if (calm() || !time) { Object.assign(pos, goal); draw(); return wait(120); }
     return new Promise(done => {
       const t0 = performance.now();
       (function frame(now) {
@@ -456,7 +587,7 @@ let sendPackage = () => {};   /* diisi oleh simulasi, dipakai juga oleh konsol *
   const first = new IntersectionObserver(e => {
     if (!e[0].isIntersecting) return;
     first.disconnect();
-    if (!busy && !calm.matches) run("B");
+    if (!busy && !calm()) run("B");
   }, { threshold: .5 });
   first.observe(document.querySelector(".demo svg"));
   document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => { if (!busy) idle(); mark(); }));
@@ -476,6 +607,7 @@ let sendPackage = () => {};   /* diisi oleh simulasi, dipakai juga oleh konsol *
       [L("Share this portfolio", "Bagikan portofolio"), "QR", () => document.querySelector("[data-share]").click()],
       [L("Open CV", "Buka CV"), "PDF", () => document.querySelector('.hero a[lang="' + root.lang + '"]').click()],
       [L("Switch to Indonesian", "Ganti ke bahasa Inggris"), L("Action", "Aksi"), () => document.querySelector('[data-set="' + (id ? "en" : "id") + '"]').click()],
+      [L("Presentation mode", "Mode presentasi"), L("Action", "Aksi"), () => $("present").click()],
       [L("Switch light or dark mode", "Ganti mode terang atau gelap"), L("Action", "Aksi"), toggleTheme]];
   }
   function mark(n) {
@@ -546,16 +678,101 @@ $("shareCopy").addEventListener("click", async () => {
   } catch (e) { prompt(isId() ? "Salin link ini:" : "Copy this link:", shareUrl); }
 });
 
-/* ---------- Kembali ke atas, tepinya terisi sesuai kemajuan baca ---------- */
+/* Klik cepat berturut-turut dihitung dari tujuan terakhir, bukan dari posisi yang masih bergerak */
+function stepper(target) {
+  let goal = null, timer;
+  target.addEventListener("scrollend", () => { goal = null; });
+  return (first, step, last) => {
+    goal = Math.min(last, Math.max(0, goal === null ? first : goal + step));
+    clearTimeout(timer);
+    timer = setTimeout(() => { goal = null; }, 1500);
+    return goal;
+  };
+}
+
+/* ---------- Navigasi atas-bawah: tombol ke bagian sebelumnya dan berikutnya, titik untuk tiap bagian ---------- */
 (function () {
-  const b = $("toTop");
+  const box = $("updown"), [up, down] = box.querySelectorAll("button");
+  const parts = [document.querySelector(".hero"), ...document.querySelectorAll("main > section[id]")];
+  const dots = parts.map((part, i) => {
+    const li = document.createElement("li"), a = document.createElement("a"), tip = document.createElement("span");
+    a.href = i ? "#" + part.id : "#top";
+    tip.innerHTML = i ? part.querySelector("h2").innerHTML : '<span lang="en">Start</span><span lang="id">Awal</span>';
+    a.append(tip); li.append(a); $("sectionDots").append(li);
+    return a;
+  });
+  const top = i => parts[i].getBoundingClientRect().top;
+  let at = 0;
   function update() {
-    const max = root.scrollHeight - innerHeight;
-    b.hidden = scrollY < 700;
-    b.style.setProperty("--read", (max > 0 ? scrollY / max * 100 : 0).toFixed(1) + "%");
+    const max = root.scrollHeight - innerHeight, end = scrollY > max - 4;
+    at = 0;
+    parts.forEach((p, i) => { if (top(i) <= 90) at = i; });
+    if (end) at = parts.length - 1;
+    dots.forEach((a, i) => i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    box.style.setProperty("--read", (max > 0 ? scrollY / max * 100 : 0).toFixed(1) + "%");
+    up.disabled = scrollY < 8;
+    down.disabled = end;
   }
+  const go = i => i <= 0 ? scrollTo({ top: 0 }) : i < parts.length ? parts[i].scrollIntoView() : scrollTo({ top: root.scrollHeight });
+  const next = stepper(document);
+  up.addEventListener("click", () => go(next(top(at) < 0 ? at : at - 1, -1, parts.length)));
+  down.addEventListener("click", () => go(next(at + 1, 1, parts.length)));
   addEventListener("scroll", update, { passive: true });
-  b.addEventListener("click", () => scrollTo({ top: 0 }));
+  addEventListener("resize", update);
+  update();
+})();
+
+/* ---------- Slide foto lapangan ----------
+   Titik fokus bergerak dari foto pertama (kiri) ke foto terakhir (kanan) seiring geseran,
+   jadi setiap foto mendapat giliran tanpa ruang kosong di ujung. */
+(function () {
+  const reel = $("reel"), slides = [...reel.children], [prev, next] = document.querySelectorAll("[data-slide]");
+  const bars = slides.map(() => $("slideBar").appendChild(document.createElement("i")));
+  const center = s => s.offsetLeft + s.offsetWidth / 2;
+  let at = -1;
+  function measure() {
+    const max = Math.max(1, reel.scrollWidth - reel.clientWidth), a = center(slides[0]), b = center(slides[slides.length - 1]) - max;
+    return { max, a, b };
+  }
+  function update() {
+    const { max, a, b } = measure(), x = reel.scrollLeft, focus = x + a + (b - a) * x / max;
+    let best = 0;
+    slides.forEach((s, i) => { if (Math.abs(center(s) - focus) < Math.abs(center(slides[best]) - focus)) best = i; });
+    if (best === at) return;
+    at = best;
+    slides.forEach((s, i) => s.classList.toggle("on", i === at));
+    bars.forEach((s, i) => s.classList.toggle("on", i <= at));
+    $("slideCount").textContent = at + 1 + " / " + slides.length;
+    prev.disabled = at === 0;
+    next.disabled = at === slides.length - 1;
+  }
+  function go(i) {
+    const { max, a, b } = measure(), s = slides[Math.min(slides.length - 1, Math.max(0, i))];
+    reel.scrollTo({ left: (center(s) - a) / (1 + (b - a) / max), behavior: calm() ? "auto" : "smooth" });
+  }
+  const aim = stepper(reel), step = n => { const i = aim(at + n, n, slides.length - 1); go(i); return i; };
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  reel.addEventListener("keydown", e => {
+    const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (n) { e.preventDefault(); slides[step(n)].querySelector("button").focus({ preventScroll: true }); }
+  });
+  /* Tarik dengan tetikus; layar sentuh memakai geseran bawaan */
+  let from = null, moved = false;
+  reel.addEventListener("pointerdown", e => { moved = false; if (e.pointerType === "mouse" && !e.button) from = { x: e.clientX, left: reel.scrollLeft }; });
+  addEventListener("pointermove", e => {
+    if (!from) return;
+    const d = e.clientX - from.x;
+    if (Math.abs(d) > 6) { moved = true; reel.classList.add("drag"); }
+    if (moved) reel.scrollLeft = from.left - d;
+  });
+  const drop = () => { if (from && moved) { reel.classList.remove("drag"); go(at); } from = null; };
+  addEventListener("pointerup", drop);
+  addEventListener("pointercancel", drop);
+  reel.addEventListener("dragstart", e => e.preventDefault());
+  reel.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  reel.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
   update();
 })();
 
@@ -594,6 +811,119 @@ $("photoDialog").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") showPhoto(now - 1);
   if (e.key === "ArrowRight") showPhoto(now + 1);
 });
+/* Geser foto besar dengan jari */
+let swipe = null;
+$("photoImage").addEventListener("touchstart", e => { swipe = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+$("photoImage").addEventListener("touchend", e => {
+  const d = swipe === null ? 0 : e.changedTouches[0].clientX - swipe;
+  if (Math.abs(d) > 50) showPhoto(now + (d < 0 ? 1 : -1));
+  swipe = null;
+});
+
+/* ---------- Garis waktu: satu tahun tampil pada satu waktu ---------- */
+(function () {
+  const line = $("yearLine"), tabs = [...line.children];
+  function show(i, focus) {
+    i = (i + tabs.length) % tabs.length;
+    tabs.forEach((b, n) => {
+      b.setAttribute("aria-selected", String(n === i));
+      b.tabIndex = n === i ? 0 : -1;
+      b.classList.toggle("past", n < i);
+      $(b.getAttribute("aria-controls")).hidden = n !== i;
+    });
+    line.style.setProperty("--done", i / (tabs.length - 1));
+    if (focus) tabs[i].focus({ preventScroll: true });
+  }
+  tabs.forEach((b, i) => b.addEventListener("click", () => show(i)));
+  line.addEventListener("keydown", e => {
+    const at = tabs.indexOf(document.activeElement), to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); show(to, true); }
+  });
+  show(tabs.length - 1);
+})();
+
+/* ---------- Mode presentasi ----------
+   Slide disusun dari isi halaman saat dibuka, jadi selalu sama dengan isi dan bahasa yang tampil. */
+(function () {
+  const box = $("presentDialog"), stage = $("presStage"), bar = $("presBar"), [prev, next] = box.querySelectorAll("[data-pres]");
+  const one = (s, from = document) => from.querySelector(s), all = (s, from = document) => [...from.querySelectorAll(s)];
+  const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
+  let slides = [], at = 0, full = false;
+  function slide(color, title, { text, tech, rows, pics, fit }) {
+    const el = make("div", "pres-slide " + color), side = make("div", "pres-text"), pic = make("div", "pres-pic" + (fit ? " fit" : pics.length > 1 ? " many" : ""));
+    side.append(make("h2", "", title));
+    if (text) side.append(make("p", "", text));
+    if (tech) side.append(make("p", "tech", tech));
+    if (rows) {
+      const dl = make("dl");
+      rows.forEach(([k, v, more]) => {
+        const row = make("div"), dd = make("dd", "", v);
+        if (more) dd.append(make("small", "", more));
+        row.append(make("dt", "", k), dd);
+        dl.append(row);
+      });
+      side.append(dl);
+    }
+    pics.forEach(p => { const i = make("img"); i.src = p.src; i.alt = p.alt; i.style.objectPosition = p.style.objectPosition; pic.append(i); });
+    el.append(side, pic);
+    return el;
+  }
+  function build() {
+    const project = (key, color) => {
+      const c = one('[data-key="' + key + '"]');
+      return slide(color, textOf(one("h3", c)), { text: textOf(one(".desc", c)), tech: textOf(one(".tech", c)), pics: [one("img", c)], fit: key !== "linetracer" });
+    };
+    const reel = all("#reel img"), awards = all("#prestasi .gallery img");
+    return [
+      slide("", textOf(one("h1")), { text: textOf(one(".lede")), tech: all(".roles li").map(textOf).join(", "), pics: [one(".hero-card img")] }),
+      slide("blue", textOf(one("#profil h2")), { text: textOf(one("#profil .big")), pics: [one("#profil img")] }),
+      slide("", textOf(one("#pengalaman h2")), { rows: all("#pengalaman .two .entry").map(e => [textOf(one(".when", e)), textOf(one("h4", e)), textOf(one(".role", e))]), pics: [reel[3]] }),
+      project("linetracer", "gold"), project("wizzy", "blue"), project("altech", "orange"),
+      slide("", textOf(one("#lapangan h2")), { rows: reel.slice(0, 6).map((p, i) => [String(i + 1), p.alt]), pics: reel.slice(0, 6) }),
+      slide("gold", textOf(one("#prestasi h2")), { rows: all("#prestasi .years > div").map(d => [textOf(one("dt", d)), textOf(one("dd", d))]), pics: [awards[1]] }),
+      slide("", textOf(one("#kontak h2")), { rows: all("#kontak .reach > div").map(d => [textOf(one("dt", d)), one("dd", d).textContent.trim()]), pics: [one("#shareDialog img")], fit: true })
+    ];
+  }
+  function show(i) {
+    at = Math.min(slides.length - 1, Math.max(0, i));
+    stage.replaceChildren(slides[at]);
+    [...bar.children].forEach((b, n) => b.classList.toggle("on", n <= at));
+    $("presCount").textContent = at + 1 + " / " + slides.length;
+    prev.disabled = at === 0;
+    next.disabled = at === slides.length - 1;
+  }
+  $("present").addEventListener("click", async () => {
+    slides = build();
+    bar.replaceChildren(...slides.map(() => make("i")));
+    /* Layar penuh kalau browser mengizinkan; kalau tidak, slide tetap memenuhi jendela */
+    if (root.requestFullscreen && matchMedia("(min-width: 900px)").matches)
+      await Promise.race([root.requestFullscreen().catch(() => {}), new Promise(r => setTimeout(r, 700))]);
+    full = !!document.fullscreenElement;
+    show(0);
+    box.showModal();
+    next.focus({ focusVisible: false });
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (full && !document.fullscreenElement) { full = false; if (box.open) box.close(); }
+    else if (!full && box.open && document.fullscreenElement) document.exitFullscreen();   /* izin datang terlambat: tetap di jendela */
+  });
+  box.addEventListener("close", () => { full = false; if (document.fullscreenElement) document.exitFullscreen(); });
+  prev.addEventListener("click", () => show(at - 1));
+  next.addEventListener("click", () => show(at + 1));
+  document.addEventListener("keydown", e => {   /* di document: tombol yang baru nonaktif kehilangan fokus */
+    if (!box.open) return;
+    const to = { ArrowRight: at + 1, PageDown: at + 1, ArrowLeft: at - 1, PageUp: at - 1, Home: 0, End: slides.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); show(to); }
+  });
+  let from = null;
+  stage.addEventListener("touchstart", e => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1];
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+    from = null;
+  });
+})();
 
 /* ---------- Form ke WhatsApp ---------- */
 $("contactForm").addEventListener("submit", e => {

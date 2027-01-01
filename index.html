@@ -23,12 +23,13 @@
       document.documentElement.lang = l;
       var t; try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
       document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+      ["color", "motion"].forEach(function (k) { try { var v = localStorage.getItem("portfolio-" + k); if (v) document.documentElement.dataset[k] = v; } catch (e) {} });
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=47">
+  <link rel="stylesheet" href="style.css?v=54">
 </head>
 <body>
   <a class="skip" href="#pengalaman"><span lang="en">Skip to content</span><span lang="id">Langsung ke isi</span></a>
@@ -47,12 +48,17 @@
         <a href="#kontak"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
       </nav>
       <button type="button" class="icon" id="findOpen" aria-label="Search this site (Ctrl+K)" data-label-id="Cari di situs ini (Ctrl+K)" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></button>
-      <button type="button" class="icon" id="theme" aria-label="Dark mode" data-label-id="Mode gelap" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14z"/></svg></button>
+      <button type="button" class="icon" id="lookOpen" aria-label="Appearance" data-label-id="Atur tampilan" aria-expanded="false" aria-controls="look"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.5 0 1.9-1 1.4-2-.6-1.3.1-2.5 1.6-2.5h1.8c1.7 0 2.7-1.2 2.7-3 0-4.2-3.3-7.5-7.5-7.5z"/><circle class="dot" cx="6.2" cy="9.6" r="1.2"/><circle class="dot" cx="9" cy="6" r="1.2"/><circle class="dot" cx="13.2" cy="6.8" r="1.2"/></svg></button>
       <div class="lang" role="group" aria-label="Language" data-label-id="Bahasa">
         <button type="button" data-set="en">EN</button>
         <button type="button" data-set="id">ID</button>
       </div>
       <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <div class="look" id="look" hidden>
+        <fieldset><legend><span lang="en">Color</span><span lang="id">Warna</span></legend><div class="picks"><label><input type="radio" name="color" value="biru"><i style="background:#2456e6"></i><span><span lang="en">Blue</span><span lang="id">Biru</span></span></label><label><input type="radio" name="color" value="hijau"><i style="background:#03734d"></i><span><span lang="en">Green</span><span lang="id">Hijau</span></span></label><label><input type="radio" name="color" value="ungu"><i style="background:#8341c9"></i><span><span lang="en">Purple</span><span lang="id">Ungu</span></span></label><label><input type="radio" name="color" value="marun"><i style="background:#ba2b57"></i><span><span lang="en">Maroon</span><span lang="id">Marun</span></span></label></div></fieldset>
+        <fieldset><legend>Mode</legend><div class="picks"><label><input type="radio" name="mode" value="light"><span><span lang="en">Light</span><span lang="id">Terang</span></span></label><label><input type="radio" name="mode" value="dark"><span><span lang="en">Dark</span><span lang="id">Gelap</span></span></label></div></fieldset>
+        <fieldset><legend><span lang="en">Animation</span><span lang="id">Animasi</span></legend><div class="picks"><label><input type="radio" name="motion" value="on"><span><span lang="en">On</span><span lang="id">Nyala</span></span></label><label><input type="radio" name="motion" value="off"><span><span lang="en">Off</span><span lang="id">Mati</span></span></label></div></fieldset>
+      </div>
     </div>
   </header>
 
@@ -67,6 +73,7 @@
           <p class="actions">
             <a class="btn solid" lang="en" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV%20English.pdf" target="_blank" rel="noopener">View CV</a><a class="btn solid" lang="id" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV.pdf" target="_blank" rel="noopener">Lihat CV</a>
             <a class="btn" href="#kontak"><span lang="en">Contact me</span><span lang="id">Hubungi saya</span></a>
+            <button type="button" class="btn" id="present" aria-haspopup="dialog"><span lang="en">Presentation mode</span><span lang="id">Mode presentasi</span></button>
           </p>
         </div>
         <div class="glass hero-card">
@@ -100,11 +107,77 @@
     </section>
 
     <!-- ===== Pengalaman ===== -->
+    <!-- ===== Garis waktu: pilih tahun untuk melihat ceritanya ===== -->
+    <section id="perjalanan" class="band soft">
+      <div class="wrap">
+        <div class="head">
+          <h2><span lang="en">My journey</span><span lang="id">Perjalanan saya</span></h2>
+          <p><span lang="en">Choose a year, then press a line to read more.</span><span lang="id">Pilih tahun, lalu tekan barisnya untuk membaca lebih lengkap.</span></p>
+        </div>
+        <div class="year-line" id="yearLine" role="tablist" aria-label="Year" data-label-id="Tahun"><button type="button" role="tab" id="tahun-2017" aria-controls="cerita-2017">2017</button><button type="button" role="tab" id="tahun-2019" aria-controls="cerita-2019">2019</button><button type="button" role="tab" id="tahun-2020" aria-controls="cerita-2020">2020</button><button type="button" role="tab" id="tahun-2022" aria-controls="cerita-2022">2022</button><button type="button" role="tab" id="tahun-2023" aria-controls="cerita-2023">2023</button><button type="button" role="tab" id="tahun-2024" aria-controls="cerita-2024">2024</button><button type="button" role="tab" id="tahun-2025" aria-controls="cerita-2025">2025</button><button type="button" role="tab" id="tahun-2026" aria-controls="cerita-2026">2026</button></div>
+        <div class="story plain" role="tabpanel" id="cerita-2017" aria-labelledby="tahun-2017">
+          <div><h3>2017</h3><ul>
+            <li><a href="#pendidikan"><span lang="en">Started at SMKN 3 Palu, Audio Video Engineering</span><span lang="id">Masuk SMKN 3 Palu, Teknik Audio Video</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story plain" role="tabpanel" id="cerita-2019" aria-labelledby="tahun-2019">
+          <div><h3>2019</h3><ul>
+            <li><a href="#magang-sharp"><span lang="en">Field work practice at PT Sharp Electronics, August to December</span><span lang="id">Praktik Kerja Lapangan di PT Sharp Electronics, Agustus sampai Desember</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story plain" role="tabpanel" id="cerita-2020" aria-labelledby="tahun-2020">
+          <div><h3>2020</h3><ul>
+            <li><a href="#kuliah"><span lang="en">Finished vocational high school and started Electrical Engineering at Universitas Tadulako</span><span lang="id">Lulus SMK dan mulai kuliah Teknik Elektro di Universitas Tadulako</span></a></li>
+            <li><a href="#sertifikat"><span lang="en">Audio Video Training certificate</span><span lang="id">Sertifikat Pelatihan Audio Video</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story" role="tabpanel" id="cerita-2022" aria-labelledby="tahun-2022">
+          <img src="foto%20activity/palu-robot-contest-2022.jpg" alt="Palu Robot Contest 2022" style="object-position:50% 50%" loading="lazy" width="1170" height="878">
+          <div><h3>2022</h3><ul>
+            <li><a href="#prestasi"><span lang="en">1st place, university student category, Palu Robot Contest</span><span lang="id">Juara 1 tingkat mahasiswa, Palu Robot Contest</span></a></li>
+            <li><a href="#magang-indobot"><span lang="en">IoT Engineer Camp at Indobot Academy</span><span lang="id">IoT Engineer Camp di Indobot Academy</span></a></li>
+            <li><a href="#pendidikan"><span lang="en">Laboratory assistant, microcontrollers and microprocessors</span><span lang="id">Asisten Laboratorium Mikrokontroler dan Mikroprosesor</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story" role="tabpanel" id="cerita-2023" aria-labelledby="tahun-2023">
+          <img src="foto%20activity/kri-nasional-2023.jpg" alt="National KRI 2023, Semarang" data-alt-id="KRI Nasional 2023, Semarang" style="object-position:45% 50%" loading="lazy" width="1280" height="720">
+          <div><h3>2023</h3><ul>
+            <li><a href="#org-robotech"><span lang="en">General Chairman of Robotech Tadulako</span><span lang="id">Ketua Umum Robotech Tadulako</span></a></li>
+            <li><a href="#prestasi"><span lang="en">Led the wheeled soccer robot team at the national robot contest in Semarang</span><span lang="id">Memimpin tim robot sepak bola beroda di KRI Nasional, Semarang</span></a></li>
+            <li><a href="#kerja-wizzy"><span lang="en">Started freelancing as Wizzy Project</span><span lang="id">Mulai freelance lewat Wizzy Project</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story" role="tabpanel" id="cerita-2024" aria-labelledby="tahun-2024">
+          <img src="foto%20activity/brida-innovation-2024.jpg" alt="BRIDA Innovation Week 2024" style="object-position:50% 60%" loading="lazy" width="1280" height="853">
+          <div><h3>2024</h3><ul>
+            <li><a href="#prestasi"><span lang="en">2nd place, Appropriate Technology Innovation Competition, Central Sulawesi</span><span lang="id">Juara 2 Lomba Inovasi Teknologi Tepat Guna, Sulawesi Tengah</span></a></li>
+            <li><a href="#magang-agraria"><span lang="en">Certified internship at PT Agraria Indonesia Berdaya</span><span lang="id">Magang bersertifikat di PT Agraria Indonesia Berdaya</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story" role="tabpanel" id="cerita-2025" aria-labelledby="tahun-2025">
+          <img src="project/linetracer.jpeg" alt="Final-year project robot" data-alt-id="Robot tugas akhir" style="object-position:50% 84%" loading="lazy" width="844" height="1500">
+          <div><h3>2025</h3><ul>
+            <li><a href="#kuliah"><span lang="en">Graduated in Electrical Engineering, GPA 3.37</span><span lang="id">Lulus S1 Teknik Elektro, IPK 3.37</span></a></li>
+            <li><a href="#tugas-akhir"><span lang="en">Built the goods-sorting robot and published it in Foristek</span><span lang="id">Membuat robot penyortir barang dan menerbitkannya di jurnal Foristek</span></a></li>
+            <li><a href="#kerja-ssc"><span lang="en">Joined SSC Works in maintenance, Ministry Internship</span><span lang="id">Mulai di SSC Works bagian maintenance, Magang Kementerian</span></a></li>
+          </ul></div>
+        </div>
+        <div class="story" role="tabpanel" id="cerita-2026" aria-labelledby="tahun-2026">
+          <img src="foto%20activity/radar-tenaga-surya.jpg" alt="Solar-powered radar on site" data-alt-id="Radar bertenaga surya di site" style="object-position:50% 80%" loading="lazy" width="1200" height="1360">
+          <div><h3>2026</h3><ul>
+            <li><a href="#kerja-mapping"><span lang="en">Technical Support Engineer at PT Sharp Mapping</span><span lang="id">Technical Support Engineer di PT Sharp Mapping</span></a></li>
+            <li><a href="#kerja-ayodya"><span lang="en">Electronic Technician at PT Ayodya Dialog Semesta</span><span lang="id">Electronic Technician di PT Ayodya Dialog Semesta</span></a></li>
+            <li><a href="#sertifikat"><span lang="en">Certified in construction safety (K3) by BNSP</span><span lang="id">Mendapat sertifikat K3 Konstruksi dari BNSP</span></a></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
     <section id="pengalaman" class="wrap">
       <h2><span lang="en">Experience</span><span lang="id">Pengalaman</span></h2>
       <h3 class="label"><span lang="en">Work and freelance</span><span lang="id">Kerja dan freelance</span></h3>
       <div class="entries two">
-          <article class="block entry now">
+          <article id="kerja-mapping" class="block entry now">
             <p class="when"><span lang="en">2026 – Present</span><span lang="id">2026 – Sekarang</span></p>
             <div>
               <h4>PT Sharp Mapping</h4>
@@ -115,7 +188,7 @@
               <li><span lang="en">Install and maintain the equipment in the field.</span><span lang="id">Memasang dan merawat alat di lapangan.</span></li>
               </ul>
             </div>
-          </article><article class="block entry">
+          </article><article id="kerja-ayodya" class="block entry">
             <p class="when"><span lang="en">May 2026 – Jul 2026</span><span lang="id">Mei 2026 – Jul 2026</span></p>
             <div>
               <h4>PT Ayodya Dialog Semesta</h4>
@@ -126,7 +199,7 @@
               <li><span lang="en">Configured CCTV devices and replaced faulty components.</span><span lang="id">Mengonfigurasi perangkat CCTV dan mengganti komponen yang rusak.</span></li>
               </ul>
             </div>
-          </article><article class="block entry">
+          </article><article id="kerja-ssc" class="block entry">
             <p class="when"><span lang="en">Nov 2025 – May 2026</span><span lang="id">Nov 2025 – Mei 2026</span></p>
             <div>
               <h4>SSC Works</h4>
@@ -137,7 +210,7 @@
               <li><span lang="en">Inspected equipment and supported electrical panel installation to SOP and K3 standards.</span><span lang="id">Melakukan inspeksi berkala dan mendukung instalasi panel listrik sesuai SOP dan standar K3.</span></li>
               </ul>
             </div>
-          </article><article class="block entry now">
+          </article><article id="kerja-wizzy" class="block entry now">
             <p class="when"><span lang="en">Jan 2023 – Present</span><span lang="id">Jan 2023 – Sekarang</span></p>
             <div>
               <h4>Wizzy Project</h4>
@@ -152,7 +225,7 @@
       </div>
       <h3 class="label"><span lang="en">Internships and training</span><span lang="id">Magang dan pelatihan</span></h3>
       <div class="entries">
-          <article class="block entry">
+          <article id="magang-agraria" class="block entry">
             <p class="when">Feb 2024 – Jun 2024</p>
             <div>
               <h4>PT Agraria Indonesia Berdaya</h4>
@@ -163,7 +236,7 @@
               <li><span lang="en">Supported field work on a land and environment project.</span><span lang="id">Mendukung kegiatan lapangan pada project pengelolaan lahan dan lingkungan.</span></li>
               </ul>
             </div>
-          </article><article class="block entry">
+          </article><article id="magang-indobot" class="block entry">
             <p class="when"><span lang="en">Aug 2022 – Dec 2022</span><span lang="id">Agu 2022 – Des 2022</span></p>
             <div>
               <h4>Indobot Academy</h4>
@@ -174,7 +247,7 @@
               <li><span lang="en">Used C/C++, RTOS, UART and LVGL, then tested the system.</span><span lang="id">Menggunakan C/C++, RTOS, UART, dan LVGL, lalu menguji sistemnya.</span></li>
               </ul>
             </div>
-          </article><article class="block entry">
+          </article><article id="magang-sharp" class="block entry">
             <p class="when"><span lang="en">Aug 2019 – Dec 2019</span><span lang="id">Agu 2019 – Des 2019</span></p>
             <div>
               <h4>PT Sharp Electronics</h4>
@@ -383,11 +456,18 @@
     </section>
 
     <!-- ===== Lapangan ===== -->
-    <section id="lapangan" class="wrap">
-      <div>
+    <!-- Slide: geser dengan jari, tetikus, tombol panah, atau keyboard -->
+    <section id="lapangan" class="slides">
+      <div class="wrap head">
         <h2><span lang="en">In the field</span><span lang="id">Di lapangan</span></h2>
-        <div class="gallery mosaic">
-        <figure class="big-photo">
+        <div class="slide-nav">
+          <p id="slideCount" role="status"></p>
+          <button type="button" data-slide="-1" aria-label="Previous photo" data-label-id="Foto sebelumnya"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M16 10H4M9.5 4.5L4 10l5.5 5.5"/></svg></button>
+          <button type="button" data-slide="1" aria-label="Next photo" data-label-id="Foto berikutnya"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10h12M10.5 4.5L16 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery reel" id="reel">
+        <figure>
           <button type="button" class="zoom"><img src="foto%20activity/radar-tenaga-surya.jpg" alt="Solar-powered radar on site" style="object-position:50% 80%" loading="lazy" width="1200" height="1360"></button>
           <figcaption><span lang="en">Solar-powered radar on site</span><span lang="id">Radar bertenaga surya di site</span></figcaption>
         </figure>
@@ -415,12 +495,12 @@
           <button type="button" class="zoom"><img src="foto%20activity/pcb-desain.jpeg" alt="PCB design" style="object-position:50% 6%" loading="lazy" width="1125" height="1500"></button>
           <figcaption><span lang="en">PCB design</span><span lang="id">Desain PCB</span></figcaption>
         </figure>
-        <figure class="wide-photo">
+        <figure>
           <button type="button" class="zoom"><img src="foto%20activity/kri-2024.jpg" alt="KRI 2024, Universitas Tadulako" style="object-position:50% 52%" loading="lazy" width="1125" height="1500"></button>
           <figcaption>KRI 2024, Universitas Tadulako</figcaption>
         </figure>
-        </div>
       </div>
+      <div class="wrap"><div class="slide-bar" id="slideBar" aria-hidden="true"></div></div>
     </section>
 
     <section class="hire">
@@ -449,7 +529,7 @@
       <div class="wrap">
         <h2><span lang="en">Education</span><span lang="id">Pendidikan</span></h2>
         <div class="entries two">
-          <article class="block entry">
+          <article id="kuliah" class="block entry">
             <p class="when">2020 – 2025</p>
             <div>
               <h3>Universitas Tadulako</h3>
@@ -484,7 +564,7 @@
               <li><span lang="en">Supported students in developing their interests and talents.</span><span lang="id">Mendukung pengembangan minat dan bakat mahasiswa.</span></li>
               </ul>
             </div>
-          </article><article class="block entry">
+          </article><article id="org-robotech" class="block entry">
             <p class="when">2023</p>
             <div>
               <h3>Robotech Tadulako</h3>
@@ -590,10 +670,6 @@
           <textarea id="message" name="message" rows="5" required></textarea>
           <button type="submit" class="btn solid"><span lang="en">Send via WhatsApp</span><span lang="id">Kirim via WhatsApp</span></button>
         </form>
-        <div class="place glass">
-          <p><span class="label"><span lang="en">Location</span><span lang="id">Lokasi</span></span><b>Jakarta, Indonesia</b></p>
-          <svg class="dots" viewBox="0 0 1180 430" role="img" aria-label="Map of Indonesia with a pin on Jakarta" data-label-id="Peta Indonesia dengan penanda di Jakarta"><path d="M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M35 55h0M45 55h0M55 55h0M65 55h0M75 55h0M85 55h0M95 55h0M525 55h0M535 55h0M545 55h0M555 55h0M565 55h0M575 55h0M45 65h0M55 65h0M65 65h0M75 65h0M85 65h0M95 65h0M105 65h0M525 65h0M535 65h0M545 65h0M555 65h0M565 65h0M575 65h0M55 75h0M65 75h0M75 75h0M85 75h0M95 75h0M105 75h0M115 75h0M525 75h0M535 75h0M545 75h0M555 75h0M565 75h0M575 75h0M65 85h0M75 85h0M85 85h0M95 85h0M105 85h0M115 85h0M125 85h0M135 85h0M515 85h0M525 85h0M535 85h0M545 85h0M555 85h0M565 85h0M575 85h0M75 95h0M85 95h0M95 95h0M105 95h0M115 95h0M125 95h0M135 95h0M145 95h0M515 95h0M525 95h0M535 95h0M545 95h0M555 95h0M565 95h0M575 95h0M585 95h0M85 105h0M95 105h0M105 105h0M115 105h0M125 105h0M135 105h0M145 105h0M155 105h0M165 105h0M505 105h0M515 105h0M525 105h0M535 105h0M545 105h0M555 105h0M565 105h0M575 105h0M585 105h0M835 105h0M95 115h0M105 115h0M115 115h0M125 115h0M135 115h0M145 115h0M155 115h0M165 115h0M175 115h0M365 115h0M375 115h0M505 115h0M515 115h0M525 115h0M535 115h0M545 115h0M555 115h0M565 115h0M575 115h0M585 115h0M595 115h0M825 115h0M835 115h0M65 125h0M105 125h0M115 125h0M125 125h0M135 125h0M145 125h0M155 125h0M165 125h0M175 125h0M185 125h0M365 125h0M375 125h0M385 125h0M445 125h0M455 125h0M465 125h0M475 125h0M485 125h0M495 125h0M505 125h0M515 125h0M525 125h0M535 125h0M545 125h0M555 125h0M565 125h0M575 125h0M585 125h0M595 125h0M605 125h0M655 125h0M745 125h0M755 125h0M825 125h0M835 125h0M845 125h0M855 125h0M75 135h0M105 135h0M115 135h0M125 135h0M135 135h0M145 135h0M155 135h0M165 135h0M175 135h0M185 135h0M195 135h0M365 135h0M375 135h0M385 135h0M395 135h0M405 135h0M415 135h0M425 135h0M435 135h0M445 135h0M455 135h0M465 135h0M475 135h0M485 135h0M495 135h0M505 135h0M515 135h0M525 135h0M535 135h0M545 135h0M555 135h0M565 135h0M575 135h0M585 135h0M595 135h0M605 135h0M645 135h0M655 135h0M665 135h0M675 135h0M685 135h0M695 135h0M705 135h0M715 135h0M725 135h0M735 135h0M745 135h0M755 135h0M825 135h0M835 135h0M845 135h0M85 145h0M115 145h0M125 145h0M135 145h0M145 145h0M155 145h0M165 145h0M175 145h0M185 145h0M195 145h0M205 145h0M355 145h0M365 145h0M375 145h0M385 145h0M395 145h0M405 145h0M415 145h0M425 145h0M435 145h0M445 145h0M455 145h0M465 145h0M475 145h0M485 145h0M495 145h0M505 145h0M515 145h0M525 145h0M535 145h0M545 145h0M555 145h0M565 145h0M575 145h0M585 145h0M635 145h0M645 145h0M655 145h0M665 145h0M675 145h0M685 145h0M695 145h0M705 145h0M715 145h0M725 145h0M735 145h0M745 145h0M755 145h0M825 145h0M835 145h0M845 145h0M115 155h0M125 155h0M135 155h0M145 155h0M155 155h0M165 155h0M175 155h0M185 155h0M195 155h0M205 155h0M215 155h0M365 155h0M375 155h0M385 155h0M395 155h0M405 155h0M415 155h0M425 155h0M435 155h0M445 155h0M455 155h0M465 155h0M475 155h0M485 155h0M495 155h0M505 155h0M515 155h0M525 155h0M535 155h0M545 155h0M555 155h0M565 155h0M575 155h0M635 155h0M645 155h0M825 155h0M835 155h0M125 165h0M135 165h0M145 165h0M155 165h0M165 165h0M175 165h0M185 165h0M195 165h0M205 165h0M215 165h0M225 165h0M365 165h0M375 165h0M385 165h0M395 165h0M405 165h0M415 165h0M425 165h0M435 165h0M445 165h0M455 165h0M465 165h0M475 165h0M485 165h0M495 165h0M505 165h0M515 165h0M525 165h0M535 165h0M545 165h0M555 165h0M565 165h0M575 165h0M635 165h0M835 165h0M135 175h0M145 175h0M155 175h0M165 175h0M175 175h0M185 175h0M195 175h0M205 175h0M215 175h0M225 175h0M375 175h0M385 175h0M395 175h0M405 175h0M415 175h0M425 175h0M435 175h0M445 175h0M455 175h0M465 175h0M475 175h0M485 175h0M495 175h0M505 175h0M515 175h0M525 175h0M535 175h0M545 175h0M555 175h0M565 175h0M575 175h0M625 175h0M635 175h0M715 175h0M835 175h0M845 175h0M915 175h0M925 175h0M935 175h0M945 175h0M955 175h0M965 175h0M975 175h0M105 185h0M145 185h0M155 185h0M165 185h0M175 185h0M185 185h0M195 185h0M205 185h0M215 185h0M225 185h0M235 185h0M245 185h0M375 185h0M385 185h0M395 185h0M405 185h0M415 185h0M425 185h0M435 185h0M445 185h0M455 185h0M465 185h0M475 185h0M485 185h0M495 185h0M505 185h0M515 185h0M525 185h0M535 185h0M545 185h0M555 185h0M565 185h0M625 185h0M635 185h0M645 185h0M665 185h0M675 185h0M685 185h0M695 185h0M705 185h0M715 185h0M915 185h0M925 185h0M935 185h0M945 185h0M955 185h0M965 185h0M975 185h0M985 185h0M1035 185h0M1045 185h0M105 195h0M115 195h0M145 195h0M155 195h0M165 195h0M175 195h0M185 195h0M195 195h0M205 195h0M215 195h0M225 195h0M235 195h0M245 195h0M385 195h0M395 195h0M405 195h0M415 195h0M425 195h0M435 195h0M445 195h0M455 195h0M465 195h0M475 195h0M485 195h0M495 195h0M505 195h0M515 195h0M525 195h0M535 195h0M545 195h0M555 195h0M615 195h0M625 195h0M635 195h0M645 195h0M655 195h0M665 195h0M675 195h0M685 195h0M695 195h0M705 195h0M925 195h0M935 195h0M945 195h0M955 195h0M965 195h0M975 195h0M985 195h0M1085 195h0M155 205h0M165 205h0M175 205h0M185 205h0M195 205h0M205 205h0M215 205h0M225 205h0M235 205h0M245 205h0M255 205h0M265 205h0M275 205h0M285 205h0M385 205h0M395 205h0M405 205h0M415 205h0M425 205h0M435 205h0M445 205h0M455 205h0M465 205h0M475 205h0M485 205h0M495 205h0M505 205h0M515 205h0M525 205h0M535 205h0M545 205h0M615 205h0M625 205h0M635 205h0M645 205h0M655 205h0M665 205h0M675 205h0M935 205h0M945 205h0M955 205h0M965 205h0M975 205h0M985 205h0M1025 205h0M1035 205h0M1045 205h0M1055 205h0M1075 205h0M1085 205h0M1095 205h0M1105 205h0M155 215h0M165 215h0M175 215h0M185 215h0M195 215h0M205 215h0M215 215h0M225 215h0M235 215h0M245 215h0M255 215h0M275 215h0M285 215h0M295 215h0M385 215h0M395 215h0M405 215h0M415 215h0M425 215h0M435 215h0M445 215h0M455 215h0M465 215h0M475 215h0M485 215h0M495 215h0M505 215h0M515 215h0M525 215h0M535 215h0M545 215h0M615 215h0M625 215h0M635 215h0M645 215h0M655 215h0M665 215h0M675 215h0M935 215h0M945 215h0M955 215h0M965 215h0M975 215h0M985 215h0M995 215h0M1055 215h0M1065 215h0M1075 215h0M1085 215h0M1095 215h0M1105 215h0M1115 215h0M1125 215h0M1135 215h0M165 225h0M175 225h0M185 225h0M195 225h0M205 225h0M215 225h0M225 225h0M235 225h0M245 225h0M255 225h0M265 225h0M275 225h0M285 225h0M295 225h0M325 225h0M335 225h0M345 225h0M395 225h0M405 225h0M415 225h0M425 225h0M435 225h0M445 225h0M455 225h0M465 225h0M475 225h0M485 225h0M495 225h0M505 225h0M515 225h0M525 225h0M535 225h0M545 225h0M605 225h0M615 225h0M625 225h0M635 225h0M645 225h0M655 225h0M665 225h0M675 225h0M685 225h0M945 225h0M955 225h0M965 225h0M975 225h0M985 225h0M995 225h0M1045 225h0M1055 225h0M1065 225h0M1075 225h0M1085 225h0M1095 225h0M1105 225h0M1115 225h0M1125 225h0M1135 225h0M1145 225h0M1155 225h0M175 235h0M185 235h0M195 235h0M205 235h0M215 235h0M225 235h0M235 235h0M245 235h0M255 235h0M265 235h0M275 235h0M285 235h0M295 235h0M305 235h0M325 235h0M335 235h0M395 235h0M405 235h0M415 235h0M425 235h0M435 235h0M445 235h0M455 235h0M465 235h0M475 235h0M485 235h0M495 235h0M505 235h0M515 235h0M525 235h0M535 235h0M545 235h0M605 235h0M615 235h0M625 235h0M635 235h0M645 235h0M665 235h0M675 235h0M685 235h0M845 235h0M855 235h0M865 235h0M875 235h0M885 235h0M895 235h0M955 235h0M965 235h0M975 235h0M985 235h0M995 235h0M1005 235h0M1025 235h0M1035 235h0M1045 235h0M1055 235h0M1065 235h0M1075 235h0M1085 235h0M1095 235h0M1105 235h0M1115 235h0M1125 235h0M1135 235h0M1145 235h0M1155 235h0M185 245h0M195 245h0M205 245h0M215 245h0M225 245h0M235 245h0M245 245h0M255 245h0M265 245h0M275 245h0M285 245h0M425 245h0M435 245h0M445 245h0M475 245h0M485 245h0M495 245h0M505 245h0M515 245h0M525 245h0M535 245h0M605 245h0M615 245h0M625 245h0M635 245h0M645 245h0M665 245h0M675 245h0M685 245h0M695 245h0M795 245h0M805 245h0M815 245h0M835 245h0M845 245h0M855 245h0M865 245h0M875 245h0M885 245h0M895 245h0M905 245h0M955 245h0M965 245h0M975 245h0M985 245h0M995 245h0M1005 245h0M1015 245h0M1025 245h0M1035 245h0M1045 245h0M1055 245h0M1065 245h0M1075 245h0M1085 245h0M1095 245h0M1105 245h0M1115 245h0M1125 245h0M1135 245h0M1145 245h0M1155 245h0M195 255h0M205 255h0M215 255h0M225 255h0M235 255h0M245 255h0M255 255h0M265 255h0M275 255h0M285 255h0M505 255h0M515 255h0M525 255h0M535 255h0M625 255h0M635 255h0M645 255h0M675 255h0M685 255h0M695 255h0M805 255h0M815 255h0M895 255h0M905 255h0M955 255h0M965 255h0M975 255h0M985 255h0M995 255h0M1005 255h0M1015 255h0M1025 255h0M1035 255h0M1045 255h0M1055 255h0M1065 255h0M1075 255h0M1085 255h0M1095 255h0M1105 255h0M1115 255h0M1125 255h0M1135 255h0M1145 255h0M1155 255h0M205 265h0M215 265h0M225 265h0M235 265h0M245 265h0M255 265h0M265 265h0M275 265h0M505 265h0M625 265h0M635 265h0M645 265h0M675 265h0M685 265h0M695 265h0M955 265h0M995 265h0M1005 265h0M1015 265h0M1025 265h0M1035 265h0M1045 265h0M1055 265h0M1065 265h0M1075 265h0M1085 265h0M1095 265h0M1105 265h0M1115 265h0M1125 265h0M1135 265h0M1145 265h0M1155 265h0M215 275h0M225 275h0M235 275h0M245 275h0M255 275h0M265 275h0M275 275h0M625 275h0M635 275h0M645 275h0M675 275h0M685 275h0M705 275h0M715 275h0M1025 275h0M1035 275h0M1045 275h0M1055 275h0M1065 275h0M1075 275h0M1085 275h0M1095 275h0M1105 275h0M1115 275h0M1125 275h0M1135 275h0M1145 275h0M1155 275h0M225 285h0M235 285h0M245 285h0M255 285h0M265 285h0M275 285h0M625 285h0M635 285h0M645 285h0M705 285h0M715 285h0M1065 285h0M1075 285h0M1085 285h0M1095 285h0M1105 285h0M1115 285h0M1125 285h0M1135 285h0M1145 285h0M1155 285h0M235 295h0M245 295h0M255 295h0M265 295h0M275 295h0M625 295h0M635 295h0M645 295h0M705 295h0M715 295h0M1075 295h0M1085 295h0M1095 295h0M1105 295h0M1115 295h0M1125 295h0M1135 295h0M1145 295h0M1155 295h0M245 305h0M255 305h0M265 305h0M275 305h0M285 305h0M995 305h0M1005 305h0M1095 305h0M1105 305h0M1115 305h0M1125 305h0M1135 305h0M1145 305h0M1155 305h0M275 315h0M285 315h0M295 315h0M305 315h0M315 315h0M325 315h0M335 315h0M345 315h0M985 315h0M995 315h0M1095 315h0M1105 315h0M1115 315h0M1125 315h0M1135 315h0M1145 315h0M1155 315h0M265 325h0M275 325h0M285 325h0M295 325h0M305 325h0M315 325h0M325 325h0M335 325h0M345 325h0M405 325h0M415 325h0M425 325h0M985 325h0M995 325h0M1105 325h0M1115 325h0M1125 325h0M1135 325h0M1145 325h0M1155 325h0M275 335h0M285 335h0M295 335h0M305 335h0M315 335h0M325 335h0M335 335h0M345 335h0M355 335h0M365 335h0M375 335h0M385 335h0M395 335h0M405 335h0M415 335h0M425 335h0M435 335h0M445 335h0M455 335h0M465 335h0M475 335h0M485 335h0M1105 335h0M1115 335h0M1125 335h0M1135 335h0M1145 335h0M1155 335h0M295 345h0M305 345h0M315 345h0M325 345h0M335 345h0M345 345h0M355 345h0M365 345h0M375 345h0M385 345h0M395 345h0M405 345h0M415 345h0M425 345h0M435 345h0M445 345h0M455 345h0M915 345h0M925 345h0M1105 345h0M1115 345h0M1125 345h0M1135 345h0M1145 345h0M1155 345h0M355 355h0M365 355h0M375 355h0M385 355h0M395 355h0M405 355h0M415 355h0M425 355h0M435 355h0M445 355h0M455 355h0M465 355h0M475 355h0M485 355h0M495 355h0M915 355h0M925 355h0M1095 355h0M1105 355h0M1115 355h0M1125 355h0M1135 355h0M1145 355h0M1155 355h0M395 365h0M405 365h0M415 365h0M425 365h0M435 365h0M445 365h0M455 365h0M465 365h0M475 365h0M485 365h0M495 365h0M505 365h0M515 365h0M525 365h0M545 365h0M585 365h0M595 365h0M695 365h0M705 365h0M745 365h0M755 365h0M765 365h0M1085 365h0M1095 365h0M1105 365h0M1115 365h0M1125 365h0M1135 365h0M1145 365h0M1155 365h0M475 375h0M485 375h0M495 375h0M505 375h0M515 375h0M525 375h0M535 375h0M545 375h0M555 375h0M565 375h0M575 375h0M585 375h0M595 375h0M605 375h0M615 375h0M635 375h0M645 375h0M655 375h0M665 375h0M675 375h0M685 375h0M695 375h0M705 375h0M1145 375h0M1155 375h0M545 385h0M555 385h0M565 385h0M575 385h0M585 385h0M595 385h0M655 385h0M665 385h0M1155 385h0M615 395h0M625 395h0M635 395h0M745 395h0M755 395h0M765 395h0M615 405h0M625 405h0M635 405h0M645 405h0M655 405h0M735 405h0M745 405h0M755 405h0M635 415h0M645 415h0M725 415h0M735 415h0M745 415h0"/><g transform="translate(306 315)"><circle class="ring" r="16"/><path class="pin" d="M0 0C-7-17-23-25-23-43a23 23 0 1 1 46 0C23-25 7-17 0 0Z"/><circle class="eye" cy="-43" r="8"/></g></svg>
-        </div>
       </div>
     </section>
   </main>
@@ -624,10 +700,16 @@
     <div class="pd">
       <img id="pdImage" alt="">
       <div>
-        <h3 id="pdTitle"></h3>
-        <p id="pdText"></p>
+        <header class="pd-head">
+          <p id="pdKicker"></p>
+          <h3 id="pdTitle"></h3>
+          <p id="pdText"></p>
+        </header>
+        <dl id="pdFigures"></dl>
+        <p id="pdQuote"></p>
         <ol id="pdStory"></ol>
         <dl id="pdFacts"></dl>
+        <div id="pdCode" hidden></div>
         <p class="actions" id="pdActions"></p>
         <div id="pdShots"></div>
       </div>
@@ -648,7 +730,25 @@
     </div>
   </dialog>
 
-  <button type="button" class="top" id="toTop" aria-label="Back to top" data-label-id="Kembali ke atas" hidden><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5"/></svg></button>
+  <nav class="updown" id="updown" aria-label="Move between sections" data-label-id="Pindah antarbagian">
+    <button type="button" data-go="-1" aria-label="Previous section" data-label-id="Bagian sebelumnya"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5"/></svg></button>
+    <ol id="sectionDots"></ol>
+    <button type="button" data-go="1" aria-label="Next section" data-label-id="Bagian berikutnya"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M10 4v12M4.5 10.5L10 16l5.5-5.5"/></svg></button>
+  </nav>
+
+  <!-- Mode presentasi: slidenya disusun script.js dari isi halaman ini -->
+  <dialog id="presentDialog" aria-label="Presentation mode" data-label-id="Mode presentasi">
+    <button type="button" class="close"><span lang="en">Close</span><span lang="id">Tutup</span></button>
+    <div class="pres">
+      <div id="presStage"></div>
+      <div class="pres-bar slide-nav">
+        <p id="presCount" role="status"></p>
+        <div class="slide-bar" id="presBar" aria-hidden="true"></div>
+        <button type="button" data-pres="-1" aria-label="Previous slide" data-label-id="Slide sebelumnya"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M16 10H4M9.5 4.5L4 10l5.5 5.5"/></svg></button>
+        <button type="button" data-pres="1" aria-label="Next slide" data-label-id="Slide berikutnya"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10h12M10.5 4.5L16 10l-5.5 5.5"/></svg></button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="shareDialog" aria-labelledby="shareTitle">
     <button type="button" class="close"><span lang="en">Close</span><span lang="id">Tutup</span></button>
@@ -693,6 +793,6 @@
     <p class="none" id="findNone" hidden><span lang="en">Nothing found. Try another word.</span><span lang="id">Tidak ditemukan. Coba kata lain.</span></p>
   </dialog>
 
-  <script src="script.js?v=43"></script>
+  <script src="script.js?v=49"></script>
 </body>
 </html>
