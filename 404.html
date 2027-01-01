@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | Wisnu Rahmat Dwi Putra</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b4ea2">
+  <meta name="theme-color" content="#14307a">
   <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml">
   <script>
     /* Bahasa: sama seperti di index.html */
@@ -13,11 +13,13 @@
       var l; try { l = localStorage.getItem("portfolio-lang"); } catch (e) {}
       if (l !== "id" && l !== "en") l = /^(id|in)\b/i.test(navigator.language || "") ? "id" : "en";
       document.documentElement.lang = l;
+      var t; try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
       if (l === "id") document.title = "Halaman tidak ditemukan | Wisnu Rahmat Dwi Putra";
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/portfolio/style.css?v=17">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/portfolio/style.css?v=47">
 </head>
 <body class="lost">
   <main class="wrap">

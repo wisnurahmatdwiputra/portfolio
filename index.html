@@ -7,12 +7,12 @@
   <meta name="description" content="Wisnu Rahmat Dwi Putra, electrical engineer in Jakarta, Indonesia. Embedded systems, IoT, electrical maintenance and instrumentation.">
   <link rel="canonical" href="https://wisnurahmatdwiputra.github.io/portfolio/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0b4ea2">
+  <meta name="theme-color" content="#14307a">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wisnurahmatdwiputra.github.io/portfolio/">
   <meta property="og:title" content="Wisnu Rahmat Dwi Putra | Electrical Engineer">
   <meta property="og:description" content="IoT devices, solar-powered radar installation and electrical maintenance. Projects, experience and certificates.">
-  <meta property="og:image" content="https://wisnurahmatdwiputra.github.io/portfolio/og-image.jpg">
+  <meta property="og:image" content="https://wisnurahmatdwiputra.github.io/portfolio/og-image.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Wisnu Rahmat Dwi Putra", "jobTitle": "Electrical Engineer", "url": "https://wisnurahmatdwiputra.github.io/portfolio/", "worksFor": {"@type": "Organization", "name": "PT Sharp Mapping"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitas Tadulako"}, "address": {"@type": "PostalAddress", "addressLocality": "Jakarta", "addressRegion": "DKI Jakarta", "addressCountry": "ID"}, "sameAs": ["https://linkedin.com/in/wisnurahmat/", "https://github.com/wisnurahmatdwiputra"]}</script>
   <script>
@@ -21,77 +21,90 @@
       var l; try { l = localStorage.getItem("portfolio-lang"); } catch (e) {}
       if (l !== "id" && l !== "en") l = /^(id|in)\b/i.test(navigator.language || "") ? "id" : "en";
       document.documentElement.lang = l;
+      var t; try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
   <a class="skip" href="#pengalaman"><span lang="en">Skip to content</span><span lang="id">Langsung ke isi</span></a>
 
   <header class="bar">
-    <a class="name" href="#top">Wisnu Rahmat</a>
-    <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main" data-label-id="Utama">
-      <a href="#pengalaman"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a>
-      <a href="#tugas-akhir"><span lang="en">Final project</span><span lang="id">Tugas akhir</span></a>
-      <a href="#project"><span lang="en">Projects</span><span lang="id">Project</span></a>
-      <a href="#lapangan"><span lang="en">Field work</span><span lang="id">Lapangan</span></a>
-      <a href="#keahlian"><span lang="en">Skills</span><span lang="id">Keahlian</span></a>
-      <a href="#pendidikan"><span lang="en">Education</span><span lang="id">Pendidikan</span></a>
-      <a href="#prestasi"><span lang="en">Awards</span><span lang="id">Prestasi</span></a>
-      <a href="#sertifikat"><span lang="en">Certificates</span><span lang="id">Sertifikat</span></a>
-      <a href="#kontak"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
-    </nav>
-    <div class="lang" role="group" aria-label="Language" data-label-id="Bahasa">
-      <button type="button" data-set="en">EN</button>
-      <button type="button" data-set="id">ID</button>
+    <div class="wrap">
+      <a class="name" href="#top">Wisnu Rahmat</a>
+      <nav id="nav" aria-label="Main" data-label-id="Utama">
+        <a href="#profil"><span lang="en">Profile</span><span lang="id">Profil</span></a>
+        <a href="#pengalaman"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a>
+        <a href="#project"><span lang="en">Projects</span><span lang="id">Project</span></a>
+        <a href="#lapangan"><span lang="en">Field work</span><span lang="id">Lapangan</span></a>
+        <a href="#keahlian"><span lang="en">Skills</span><span lang="id">Keahlian</span></a>
+        <a href="#pendidikan"><span lang="en">Education</span><span lang="id">Pendidikan</span></a>
+        <a href="#sertifikat"><span lang="en">Certificates</span><span lang="id">Sertifikat</span></a>
+        <a href="#kontak"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
+      </nav>
+      <button type="button" class="icon" id="findOpen" aria-label="Search this site (Ctrl+K)" data-label-id="Cari di situs ini (Ctrl+K)" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></button>
+      <button type="button" class="icon" id="theme" aria-label="Dark mode" data-label-id="Mode gelap" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14z"/></svg></button>
+      <div class="lang" role="group" aria-label="Language" data-label-id="Bahasa">
+        <button type="button" data-set="en">EN</button>
+        <button type="button" data-set="id">ID</button>
+      </div>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- ===== Pembuka ===== -->
-    <section class="hero">
-      <div class="hero-text">
-        <h1>Wisnu Rahmat Dwi Putra</h1>
-        <p class="lede"><span lang="en">Electrical&nbsp;Engineer | Embedded&nbsp;Systems&nbsp;&amp;&nbsp;IoT | Electrical&nbsp;Maintenance | Solar&nbsp;Power&nbsp;Installation</span><span lang="id">Electrical&nbsp;Engineer | Embedded&nbsp;System&nbsp;&amp;&nbsp;IoT | Maintenance&nbsp;Kelistrikan | Instalasi&nbsp;Tenaga&nbsp;Surya</span></p>
-        <p class="actions">
-          <a class="btn solid" lang="en" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV%20English.pdf" target="_blank" rel="noopener">View CV</a><a class="btn solid" lang="id" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV.pdf" target="_blank" rel="noopener">Lihat CV</a>
-          <a class="btn" href="#kontak"><span lang="en">Contact me</span><span lang="id">Hubungi saya</span></a>
-        </p>
+    <!-- ===== Pembuka: panel kaca di atas foto lapangan ===== -->
+    <section class="hero photo-bg">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Wisnu Rahmat Dwi&nbsp;Putra</h1>
+          <ul class="roles"><li><span lang="en">Electrical Engineer</span><span lang="id">Electrical Engineer</span></li><li><span lang="en">Embedded Systems &amp; IoT</span><span lang="id">Embedded System &amp; IoT</span></li><li><span lang="en">Electrical Maintenance</span><span lang="id">Maintenance Kelistrikan</span></li><li><span lang="en">Solar Power Installation</span><span lang="id">Instalasi Tenaga Surya</span></li></ul>
+          <p class="lede"><span lang="en">I build embedded and IoT devices, maintain electrical systems and install solar power in the field.</span><span lang="id">Saya membuat perangkat embedded dan IoT, merawat sistem kelistrikan, dan memasang tenaga surya di lapangan.</span></p>
+          <p class="actions">
+            <a class="btn solid" lang="en" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV%20English.pdf" target="_blank" rel="noopener">View CV</a><a class="btn solid" lang="id" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV.pdf" target="_blank" rel="noopener">Lihat CV</a>
+            <a class="btn" href="#kontak"><span lang="en">Contact me</span><span lang="id">Hubungi saya</span></a>
+          </p>
+        </div>
+        <div class="glass hero-card">
+          <img src="foto%20activity/panel.jpeg" alt="Wisnu installing a three-phase electrical panel" data-alt-id="Wisnu memasang panel listrik tiga fasa" width="960" height="1280" fetchpriority="high">
+          <dl>
+            <div><dt><span lang="en">Now at</span><span lang="id">Saat ini</span></dt><dd>Technical Support Engineer, PT&nbsp;Sharp&nbsp;Mapping</dd></div>
+            <div><dt><span lang="en">Based in</span><span lang="id">Lokasi</span></dt><dd>Jakarta, Indonesia</dd></div>
+            <div><dt><span lang="en">Open to</span><span lang="id">Terbuka untuk</span></dt><dd><span lang="en">Full-time roles and engineering projects</span><span lang="id">Kerja penuh waktu dan project teknik</span></dd></div>
+          </dl>
+        </div>
       </div>
-      <img class="hero-photo" src="foto%20activity/panel.jpeg" alt="Wisnu installing a three-phase electrical panel" data-alt-id="Wisnu memasang panel listrik tiga fasa" width="960" height="1280" fetchpriority="high">
-        <dl class="facts">
-          <div><dt><span lang="en">Now at</span><span lang="id">Saat ini</span></dt><dd>PT Sharp Mapping</dd></div>
-          <div><dt><span lang="en">Certified</span><span lang="id">Sertifikasi</span></dt><dd><span lang="en">Construction Safety (K3), BNSP</span><span lang="id">Ahli Muda K3 Konstruksi, BNSP</span></dd></div>
-          <div><dt><span lang="en">Published</span><span lang="id">Publikasi</span></dt><dd><a href="https://doi.org/10.54757/fs.v15i1.752" target="_blank" rel="noopener">Foristek 2025, SINTA 5</a></dd></div>
-          <div><dt><span lang="en">Based in</span><span lang="id">Lokasi</span></dt><dd>Jakarta, Indonesia</dd></div>
-          <div><dt><span lang="en">Open to</span><span lang="id">Terbuka untuk</span></dt><dd><span lang="en">Full-time roles and engineering projects</span><span lang="id">Kerja penuh waktu dan project teknik</span></dd></div>
-        </dl>
     </section>
 
-    <!-- ===== Tentang ===== -->
-    <section class="about wrap">
-      <div class="portrait">
-        <img src="profil-profesional.jpg" alt="Wisnu Rahmat Dwi Putra" width="1001" height="1500" loading="lazy">
-      </div>
-      <div class="about-text">
+    <!-- ===== Jalan pintas ===== -->
+    <section class="quick wrap" aria-label="Shortcuts" data-label-id="Jalan pintas">
+      <button type="button" class="block gold" id="robotGo"><span><span lang="en">Final-year project</span><span lang="id">Tugas akhir</span></span><b><span lang="en">Run my robot</span><span lang="id">Jalankan robot saya</span></b><svg class="go" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg></button>
+      <button type="button" class="block blue" id="briefOpen" aria-haspopup="dialog"><span><span lang="en">For recruiters</span><span lang="id">Untuk perekrut</span></span><b><span lang="en">30-second summary</span><span lang="id">Ringkasan 30 detik</span></b><svg class="go" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg></button>
+      <a class="block orange" href="https://doi.org/10.54757/fs.v15i1.752" target="_blank" rel="noopener"><span><span lang="en">Published, SINTA&nbsp;5</span><span lang="id">Publikasi, SINTA&nbsp;5</span></span><b><span lang="en">Foristek journal 2025</span><span lang="id">Jurnal Foristek 2025</span></b><svg class="go" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+      <a class="block" href="#sertifikat"><span><span lang="en">Certified, BNSP</span><span lang="id">Sertifikasi, BNSP</span></span><b><span lang="en">Construction Safety (K3)</span><span lang="id">Ahli Muda K3 Konstruksi</span></b><svg class="go" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+    </section>
+
+    <!-- ===== Profil ===== -->
+    <section id="profil" class="wrap about">
+      <img class="block" src="profil-profesional.jpg" alt="Wisnu Rahmat Dwi Putra" width="1001" height="1500" loading="lazy">
+      <div class="block">
         <h2><span lang="en">Profile</span><span lang="id">Profil</span></h2>
         <p class="big"><span lang="en">I graduated in Electrical Engineering from Universitas Tadulako in 2025. I program microcontrollers and integrate sensors, and I also install, test and repair equipment on site.</span><span lang="id">Saya lulus dari Teknik Elektro Universitas Tadulako pada 2025. Saya memprogram mikrokontroler dan mengintegrasikan sensor, juga memasang, menguji, dan memperbaiki peralatan langsung di lapangan.</span></p>
         <p><span lang="en">In 2023 I chaired the Robotech Tadulako robotics club and led the team to the national contest in Semarang.</span><span lang="id">Pada 2023 saya menjadi Ketua Umum Robotech Tadulako dan membawa tim ke kompetisi nasional di Semarang.</span></p>
-        <p class="links"><a href="https://linkedin.com/in/wisnurahmat/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/wisnurahmatdwiputra" target="_blank" rel="noopener">GitHub</a><a href="mailto:wisnurahmatdwiputra@gmail.com">Email</a></p>
+        <p class="links"><a href="https://linkedin.com/in/wisnurahmat/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/wisnurahmatdwiputra" target="_blank" rel="noopener">GitHub</a><a href="mailto:wisnurahmatdwiputra@gmail.com">Email</a><button type="button" data-share aria-haspopup="dialog"><span lang="en">Share this portfolio</span><span lang="id">Bagikan portofolio</span></button></p>
       </div>
     </section>
 
     <!-- ===== Pengalaman ===== -->
-    <section id="pengalaman" class="wrap side">
+    <section id="pengalaman" class="wrap">
       <h2><span lang="en">Experience</span><span lang="id">Pengalaman</span></h2>
-      <div class="group">
-        <h3><span lang="en">Work</span><span lang="id">Kerja</span></h3>
-        <div>
-          <article class="entry now">
+      <h3 class="label"><span lang="en">Work and freelance</span><span lang="id">Kerja dan freelance</span></h3>
+      <div class="entries two">
+          <article class="block entry now">
             <p class="when"><span lang="en">2026 – Present</span><span lang="id">2026 – Sekarang</span></p>
             <div>
               <h4>PT Sharp Mapping</h4>
@@ -102,8 +115,7 @@
               <li><span lang="en">Install and maintain the equipment in the field.</span><span lang="id">Memasang dan merawat alat di lapangan.</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when"><span lang="en">May 2026 – Jul 2026</span><span lang="id">Mei 2026 – Jul 2026</span></p>
             <div>
               <h4>PT Ayodya Dialog Semesta</h4>
@@ -114,8 +126,7 @@
               <li><span lang="en">Configured CCTV devices and replaced faulty components.</span><span lang="id">Mengonfigurasi perangkat CCTV dan mengganti komponen yang rusak.</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when"><span lang="en">Nov 2025 – May 2026</span><span lang="id">Nov 2025 – Mei 2026</span></p>
             <div>
               <h4>SSC Works</h4>
@@ -126,17 +137,11 @@
               <li><span lang="en">Inspected equipment and supported electrical panel installation to SOP and K3 standards.</span><span lang="id">Melakukan inspeksi berkala dan mendukung instalasi panel listrik sesuai SOP dan standar K3.</span></li>
               </ul>
             </div>
-          </article>
-        </div>
-      </div>
-      <div class="group">
-        <h3>Freelance</h3>
-        <div>
-          <article class="entry now">
+          </article><article class="block entry now">
             <p class="when"><span lang="en">Jan 2023 – Present</span><span lang="id">Jan 2023 – Sekarang</span></p>
             <div>
               <h4>Wizzy Project</h4>
-              <p class="role"><span lang="en">Embedded systems and IoT</span><span lang="id">Embedded system dan IoT</span></p>
+              <p class="role"><span lang="en">Freelance, embedded systems and IoT</span><span lang="id">Freelance, embedded system dan IoT</span></p>
               <ul>
               <li><span lang="en">Design IoT systems to project requirements, from concept to prototype.</span><span lang="id">Merancang sistem IoT sesuai kebutuhan project, dari konsep sampai prototipe.</span></li>
               <li><span lang="en">Develop firmware and integrate hardware with software.</span><span lang="id">Mengembangkan firmware serta mengintegrasikan perangkat keras dan lunak.</span></li>
@@ -144,12 +149,10 @@
               </ul>
             </div>
           </article>
-        </div>
       </div>
-      <div class="group">
-        <h3><span lang="en">Internships and training</span><span lang="id">Magang dan pelatihan</span></h3>
-        <div>
-          <article class="entry">
+      <h3 class="label"><span lang="en">Internships and training</span><span lang="id">Magang dan pelatihan</span></h3>
+      <div class="entries">
+          <article class="block entry">
             <p class="when">Feb 2024 – Jun 2024</p>
             <div>
               <h4>PT Agraria Indonesia Berdaya</h4>
@@ -160,8 +163,7 @@
               <li><span lang="en">Supported field work on a land and environment project.</span><span lang="id">Mendukung kegiatan lapangan pada project pengelolaan lahan dan lingkungan.</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when"><span lang="en">Aug 2022 – Dec 2022</span><span lang="id">Agu 2022 – Des 2022</span></p>
             <div>
               <h4>Indobot Academy</h4>
@@ -172,8 +174,7 @@
               <li><span lang="en">Used C/C++, RTOS, UART and LVGL, then tested the system.</span><span lang="id">Menggunakan C/C++, RTOS, UART, dan LVGL, lalu menguji sistemnya.</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when"><span lang="en">Aug 2019 – Dec 2019</span><span lang="id">Agu 2019 – Des 2019</span></p>
             <div>
               <h4>PT Sharp Electronics</h4>
@@ -185,41 +186,31 @@
               </ul>
             </div>
           </article>
-        </div>
       </div>
     </section>
 
-    <!-- ===== Tugas akhir dan simulasi robot ===== -->
-    <section id="tugas-akhir" class="blue">
-      <div class="wrap">
-        <h2><span lang="en">Final-year project</span><span lang="id">Tugas akhir</span></h2>
-        <article class="project lead" data-key="linetracer" data-context="ta">
-          <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/linetracer.jpeg" alt="Goods-sorting line tracer robot" style="object-position:50% 84%" loading="lazy">
-          </button>
-          <div class="text">
-            <h3><span lang="en">Goods-sorting line tracer robot</span><span lang="id">Robot line tracer penyortir barang</span></h3>
-            <p class="desc"><span lang="en">The robot follows a line, reads the QR Code on each package, picks it up, and delivers it to one of five targets.</span><span lang="id">Robot mengikuti garis, membaca QR Code pada paket, mengambilnya, lalu mengantarnya ke salah satu dari lima tujuan.</span></p>
-            <p class="tech"><span lang="en">Arduino Mega 2560, GM65 scanner, mecanum wheels</span><span lang="id">Arduino Mega 2560, scanner GM65, roda mecanum</span></p>
-            <dl class="results">
+    <!-- ===== Tugas akhir: kode di jendela menyorot langkah robot yang sedang berjalan ===== -->
+    <section id="tugas-akhir" class="band">
+      <div class="wrap final">
+        <div>
+          <h2><span lang="en">My final-year robot</span><span lang="id">Robot tugas akhir saya</span></h2>
+          <p><span lang="en">Choose a target. The robot scans the package, picks it up and delivers it, while the code shows which step is running.</span><span lang="id">Pilih tujuan. Robot memindai paket, mengambilnya, lalu mengantarnya, dan kodenya menunjukkan langkah yang sedang berjalan.</span></p>
+          <ol class="how"><li><span lang="en">Calibrate the line sensors</span><span lang="id">Kalibrasi sensor garis</span></li><li><span lang="en">Follow the line to the goods</span><span lang="id">Ikuti garis menuju barang</span></li><li><span lang="en">Scan the QR Code with the GM65</span><span lang="id">Scan QR Code dengan GM65</span></li><li><span lang="en">Pick up the goods</span><span lang="id">Ambil barang</span></li><li><span lang="en">Deliver to the target</span><span lang="id">Antar ke lokasi tujuan</span></li><li><span lang="en">Return to the start point</span><span lang="id">Kembali ke titik awal</span></li></ol>
+          <dl class="results">
               <div><dt><span lang="en">QR Code reading distance</span><span lang="id">Jarak baca QR Code</span></dt><dd>15–25 cm</dd></div>
               <div><dt><span lang="en">Servo accuracy</span><span lang="id">Akurasi servo</span></dt><dd><span lang="en">above 98%</span><span lang="id">di atas 98%</span></dd></div>
               <div><dt><span lang="en">Line sensors calibrated</span><span lang="id">Sensor garis dikalibrasi</span></dt><dd>8</dd></div>
             </dl>
-            <p class="journal"><b><span lang="en">Published research, first author</span><span lang="id">Publikasi jurnal, penulis pertama</span></b><br><a href="https://doi.org/10.54757/fs.v15i1.752" target="_blank" rel="noopener">Line Tracer Penyortir Barang dengan QR Code sebagai Pengenalan Posisi Target</a><br>Foristek Vol. 15 No. 1, <span lang="en">March 2025, pp. 27–37. SINTA 5 accredited.</span><span lang="id">Maret 2025, hal. 27–37. Terakreditasi SINTA 5.</span></p>
-            <button type="button" class="open link"><span lang="en">View project</span><span lang="id">Lihat project</span></button>
-          </div>
-        </article>
-        <div class="demo">
-          <div class="demo-head">
-            <div>
-              <h3><span lang="en">Run the robot</span><span lang="id">Jalankan robotnya</span></h3>
-              <p><span lang="en">Choose the target stored in the package QR Code.</span><span lang="id">Pilih tujuan yang tersimpan di QR Code paket.</span></p>
-            </div>
+          <p class="journal"><b><span lang="en">Published research, first author</span><span lang="id">Publikasi jurnal, penulis pertama</span></b><br><a href="https://doi.org/10.54757/fs.v15i1.752" target="_blank" rel="noopener">Line Tracer Penyortir Barang dengan QR Code sebagai Pengenalan Posisi Target</a><br>Foristek Vol. 15 No. 1, <span lang="en">March 2025, pp. 27–37. SINTA 5 accredited.</span><span lang="id">Maret 2025, hal. 27–37. Terakreditasi SINTA 5.</span></p>
+          <p class="note"><span lang="en">The arena and work sequence follow the paper. The code shown runs this simulation, not the robot firmware.</span><span lang="id">Arena dan urutan kerja mengikuti jurnal. Kode yang tampil menjalankan simulasi ini, bukan firmware robot.</span></p>
+        </div>
+        <div class="window demo" role="group" aria-label="Line tracer robot simulation" data-label-id="Simulasi robot line tracer">
+          <div class="window-bar">
+            <span class="file">sort.js</span>
+            <span class="ask"><span lang="en">Send a package to</span><span lang="id">Kirim paket ke</span></span>
             <div class="targets"><button type="button" class="btn" data-target="A" aria-label="Target A">A</button><button type="button" class="btn" data-target="B" aria-label="Target B">B</button><button type="button" class="btn" data-target="C" aria-label="Target C">C</button><button type="button" class="btn" data-target="D" aria-label="Target D">D</button><button type="button" class="btn" data-target="E" aria-label="Target E">E</button></div>
           </div>
-          <div class="demo-body">
-            <svg viewBox="-34 22 736 378" role="img" data-label-id="Arena robot: lima tujuan A sampai E di kiri, jaringan garis, dan lima paket di kanan" aria-label="Robot arena: five targets A to E on the left, a line grid, and five packages on the right">
+          <svg viewBox="-34 22 736 378" role="img" data-label-id="Arena robot: lima tujuan A sampai E di kiri, jaringan garis, dan lima paket di kanan" aria-label="Robot arena: five targets A to E on the left, a line grid, and five packages on the right">
               <path d="M68 65H429M68 138H429M68 211H429M68 284H429M68 357H429M429 211H679M108 65V357M188 65V357M268 65V357M348 65V357M429 65V357M479 184V238M529 184V238M579 184V238M629 184V238M679 184V238" fill="none" stroke="#101316" stroke-width="5"/>
               <g class="bins"><g id="bin-A"><rect x="18" y="42" width="50" height="46"/><text x="-10" y="75">A</text></g><g id="bin-B"><rect x="18" y="115" width="50" height="46"/><text x="-10" y="148">B</text></g><g id="bin-C"><rect x="18" y="188" width="50" height="46"/><text x="-10" y="221">C</text></g><g id="bin-D"><rect x="18" y="261" width="50" height="46"/><text x="-10" y="294">D</text></g><g id="bin-E"><rect x="18" y="334" width="50" height="46"/><text x="-10" y="367">E</text></g></g>
               <text class="start" x="348" y="263">START</text>
@@ -238,51 +229,79 @@
                 <g id="cargo" visibility="hidden"></g>
               </g>
             </svg>
-            <div class="demo-side">
-              <p class="lcd" id="lcd" aria-live="polite"><span></span><span></span></p>
-              <ol class="steps"><li><span lang="en">Calibrate the line sensors</span><span lang="id">Kalibrasi sensor garis</span></li><li><span lang="en">Follow the line to the goods</span><span lang="id">Ikuti garis menuju barang</span></li><li><span lang="en">Scan the QR Code with the GM65</span><span lang="id">Scan QR Code dengan GM65</span></li><li><span lang="en">Pick up the goods</span><span lang="id">Ambil barang</span></li><li><span lang="en">Deliver to the target</span><span lang="id">Antar ke lokasi tujuan</span></li><li><span lang="en">Return to the start point</span><span lang="id">Kembali ke titik awal</span></li></ol>
-            </div>
+          <div class="sim-bar">
+            <button type="button" class="btn" id="sortAll"><span lang="en">Sort every package</span><span lang="id">Sortir semua paket</span></button>
+            <div class="speed" role="group" aria-label="Speed" data-label-id="Kecepatan"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div>
+            <p id="sortStat" role="status"></p>
           </div>
-          <p class="note"><span lang="en">Arena layout and work sequence follow the published paper. Time is shortened.</span><span lang="id">Denah arena dan urutan kerja mengikuti jurnalnya. Waktunya dipersingkat.</span></p>
+          <div class="window-foot">
+            <pre class="code"><code><span class="ln"><b>async function</b> <em>sort</em>(target) {</span>
+<span class="ln" data-step="0">  <b>await</b> <em>calibrate</em>(); <i>// <span lang="en">line sensors</span><span lang="id">sensor garis</span></i></span>
+<span class="ln" data-step="1">  <b>await</b> <em>followLine</em>(); <i>// <span lang="en">to the package</span><span lang="id">menuju paket</span></i></span>
+<span class="ln" data-step="2">  <b>const</b> qr = <b>await</b> <em>scan</em>(); <i>// <span lang="en">GM65 scanner</span><span lang="id">scanner GM65</span></i></span>
+<span class="ln" data-step="3">  <b>await</b> <em>pickUp</em>(); <i>// <span lang="en">close the gripper</span><span lang="id">tutup penjepit</span></i></span>
+<span class="ln" data-step="4">  <b>await</b> <em>deliver</em>(qr.target); <i>// <span lang="en">to A, B, C, D or E</span><span lang="id">ke A, B, C, D, atau E</span></i></span>
+<span class="ln" data-step="5">  <b>await</b> <em>returnToStart</em>(); <i>// <span lang="en">next package</span><span lang="id">paket berikutnya</span></i></span>
+<span class="ln">}</span>
+<span class="ln call"><em>sort</em>(<u id="callTarget">"?"</u>);</span></code></pre>
+            <p class="lcd" id="lcd"><span></span><span></span></p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Project ===== -->
     <section id="project" class="wrap">
-      <h2><span lang="en">Other projects</span><span lang="id">Project lainnya</span></h2>
-      <div class="filter" role="group" aria-label="Filter projects" data-label-id="Saring project">
-        <button type="button" data-filter="" aria-pressed="true"><span lang="en">All</span><span lang="id">Semua</span></button>
-        <button type="button" data-filter="iot" aria-pressed="false"><span lang="en">Embedded and IoT</span><span lang="id">Embedded dan IoT</span></button>
-        <button type="button" data-filter="power" aria-pressed="false"><span lang="en">Electrical and energy</span><span lang="id">Kelistrikan dan energi</span></button>
-        <button type="button" data-filter="web" aria-pressed="false"><span lang="en">Web</span><span lang="id">Website</span></button>
+      <h2><span lang="en">Projects</span><span lang="id">Project</span></h2>
+      <div class="tools">
+        <div class="filter" role="group" aria-label="Filter projects" data-label-id="Saring project">
+          <button type="button" data-filter="" aria-pressed="true"><span lang="en">All</span><span lang="id">Semua</span></button>
+          <button type="button" data-filter="iot" aria-pressed="false"><span lang="en">Embedded and IoT</span><span lang="id">Embedded dan IoT</span></button>
+          <button type="button" data-filter="power" aria-pressed="false"><span lang="en">Electrical and energy</span><span lang="id">Kelistrikan dan energi</span></button>
+          <button type="button" data-filter="web" aria-pressed="false"><span lang="en">Web</span><span lang="id">Website</span></button>
+        </div>
+        <label class="search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><input type="search" id="projectSearch" aria-label="Search projects" data-label-id="Cari project" data-ph-en="Search projects" data-ph-id="Cari project"></label>
       </div>
-      <div class="projects two">
+      <p class="none" id="noProjects" role="status" hidden><span lang="en">No project matches. Try another word or choose All.</span><span lang="id">Tidak ada project yang cocok. Coba kata lain atau pilih Semua.</span></p>
+      <div class="projects bento">
+        <article class="project wide lead" data-key="linetracer" data-field="iot" data-context="ta">
+          <button type="button" class="open" aria-haspopup="dialog">
+            <img src="project/linetracer.jpeg" alt="Goods-sorting line tracer robot" style="object-position:50% 84%" loading="lazy" width="844" height="1500">
+          </button>
+          <div class="text">
+            <h3><span lang="en">Goods-sorting line tracer robot</span><span lang="id">Robot line tracer penyortir barang</span></h3>
+            <p class="desc"><span lang="en">The robot follows a line, reads the QR Code on each package, picks it up, and delivers it to one of five targets.</span><span lang="id">Robot mengikuti garis, membaca QR Code pada paket, mengambilnya, lalu mengantarnya ke salah satu dari lima tujuan.</span></p>
+            <p class="tech"><span lang="en">Arduino Mega 2560, GM65 scanner, mecanum wheels</span><span lang="id">Arduino Mega 2560, scanner GM65, roda mecanum</span></p>
+            <p class="case"><span lang="en">Read the case study</span><span lang="id">Baca studi kasus</span></p>
+          </div>
+        </article>
         <article class="project wide" data-key="wizzy" data-field="iot web" data-context="own">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/wizzy-dashboard.jpg?v=4" alt="Wizzy IoT monitoring dashboard" loading="lazy">
+            <img src="project/wizzy-dashboard.jpg?v=4" alt="Wizzy IoT monitoring dashboard" loading="lazy" width="1760" height="990">
           </button>
           <div class="text">
             <h3><span lang="en">Wizzy IoT monitoring dashboard</span><span lang="id">Dashboard monitoring IoT Wizzy</span></h3>
             <p class="desc"><span lang="en">A local web dashboard on a Raspberry Pi 4. It tracks live GPS position and vehicle speed, and sounds an alarm when the speed passes the limit.</span><span lang="id">Dashboard web lokal di Raspberry Pi 4. Memantau posisi GPS dan kecepatan kendaraan secara langsung, lalu membunyikan alarm saat kecepatan melewati batas.</span></p>
             <p class="tech"><span lang="en">Raspberry Pi 4, BN-808 GPS, Next.js</span><span lang="id">Raspberry Pi 4, GPS BN-808, Next.js</span></p>
+            <p class="case"><span lang="en">Read the case study</span><span lang="id">Baca studi kasus</span></p>
           </div>
         </article>
         <article class="project wide" data-key="altech" data-field="web" data-context="biz">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/altech-beranda.jpg" alt="Altech_Store ordering website" loading="lazy">
+            <img src="project/altech-beranda.jpg" alt="Altech_Store ordering website" loading="lazy" width="1440" height="900">
           </button>
           <div class="text">
             <h3><span lang="en">Altech_Store ordering website</span><span lang="id">Website pemesanan Altech_Store</span></h3>
             <p class="desc"><span lang="en">Customers order a website, IoT device or PCB design, approve the price, then follow the progress on their own page. Orders and payments are managed from an admin dashboard.</span><span lang="id">Pelanggan memesan website, alat IoT, atau desain PCB, menyetujui harga, lalu memantau pengerjaannya di halaman sendiri. Pesanan dan pembayaran dikelola lewat dashboard admin.</span></p>
             <p class="tech"><span lang="en">Next.js, TypeScript, SQLite</span><span lang="id">Next.js, TypeScript, SQLite</span></p>
+            <p class="case"><span lang="en">Read the case study</span><span lang="id">Baca studi kasus</span></p>
           </div>
         </article>
       </div>
-      <div class="projects four">
+      <div class="projects cards">
         <article class="project" data-key="threephase" data-field="iot power" data-context="fr">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/3phase.jpeg" alt="Three-phase electrical monitoring" style="object-position:50% 21%" loading="lazy">
+            <img src="project/3phase.jpeg" alt="Three-phase electrical monitoring" style="object-position:50% 21%" loading="lazy" width="844" height="1500">
           </button>
           <div class="text">
             <h3><span lang="en">Three-phase electrical monitoring</span><span lang="id">Monitoring listrik tiga fasa</span></h3>
@@ -292,7 +311,7 @@
         </article>
         <article class="project" data-key="hydroponic" data-field="iot" data-context="fr">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/hidroponi.jpeg" alt="Hydroponic nutrient control" style="object-position:50% 42%" loading="lazy">
+            <img src="project/hidroponi.jpeg" alt="Hydroponic nutrient control" style="object-position:50% 42%" loading="lazy" width="847" height="1500">
           </button>
           <div class="text">
             <h3><span lang="en">Hydroponic nutrient control</span><span lang="id">Kontrol nutrisi hidroponik</span></h3>
@@ -302,7 +321,7 @@
         </article>
         <article class="project" data-key="oxygen" data-field="iot power" data-context="fr">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/smart%20oxygen.jpg" alt="Shrimp pond oxygen control" style="object-position:50% 68%" loading="lazy">
+            <img src="project/smart%20oxygen.jpg" alt="Shrimp pond oxygen control" style="object-position:50% 68%" loading="lazy" width="844" height="1500">
           </button>
           <div class="text">
             <h3><span lang="en">Shrimp pond oxygen control</span><span lang="id">Kendali oksigen tambak udang</span></h3>
@@ -312,7 +331,7 @@
         </article>
         <article class="project" data-key="gas" data-field="iot" data-context="fr">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/gas.jpg" alt="Gas leak detector" style="object-position:88% 50%" loading="lazy">
+            <img src="project/gas.jpg" alt="Gas leak detector" style="object-position:88% 50%" loading="lazy" width="1486" height="862">
           </button>
           <div class="text">
             <h3><span lang="en">Gas leak detector</span><span lang="id">Pendeteksi kebocoran gas</span></h3>
@@ -322,7 +341,7 @@
         </article>
         <article class="project" data-key="physics" data-field="iot" data-context="fr">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/gerak%20jatuh%20benda.jpg" alt="Physics lab apparatus" style="object-position:50% 100%" loading="lazy">
+            <img src="project/gerak%20jatuh%20benda.jpg" alt="Physics lab apparatus" style="object-position:50% 100%" loading="lazy" width="828" height="1466">
           </button>
           <div class="text">
             <h3><span lang="en">Physics lab apparatus</span><span lang="id">Alat praktikum fisika</span></h3>
@@ -332,7 +351,7 @@
         </article>
         <article class="project" data-key="stress" data-field="iot" data-context="">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/tingkatstres.jpeg" alt="Stress level detection" style="object-position:50% 45%" loading="lazy">
+            <img src="project/tingkatstres.jpeg" alt="Stress level detection" style="object-position:50% 45%" loading="lazy" width="357" height="346">
           </button>
           <div class="text">
             <h3><span lang="en">Stress level detection</span><span lang="id">Deteksi tingkat stres</span></h3>
@@ -342,7 +361,7 @@
         </article>
         <article class="project" data-key="windtrainer" data-field="power" data-context="">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/PLTB.jpeg" alt="Wind turbine trainer monitoring" style="object-position:50% 42%" loading="lazy">
+            <img src="project/PLTB.jpeg" alt="Wind turbine trainer monitoring" style="object-position:50% 42%" loading="lazy" width="844" height="1500">
           </button>
           <div class="text">
             <h3><span lang="en">Wind turbine trainer monitoring</span><span lang="id">Monitoring trainer PLTB</span></h3>
@@ -352,7 +371,7 @@
         </article>
         <article class="project" data-key="aquarium" data-field="iot" data-context="">
           <button type="button" class="open" aria-haspopup="dialog">
-            <img src="project/aquarium.jpeg" alt="Aquarium monitoring" style="object-position:50% 40%" loading="lazy">
+            <img src="project/aquarium.jpeg" alt="Aquarium monitoring" style="object-position:50% 40%" loading="lazy" width="1125" height="1500">
           </button>
           <div class="text">
             <h3><span lang="en">Aquarium monitoring</span><span lang="id">Monitoring akuarium</span></h3>
@@ -364,8 +383,8 @@
     </section>
 
     <!-- ===== Lapangan ===== -->
-    <section id="lapangan" class="grey">
-      <div class="wrap">
+    <section id="lapangan" class="wrap">
+      <div>
         <h2><span lang="en">In the field</span><span lang="id">Di lapangan</span></h2>
         <div class="gallery mosaic">
         <figure class="big-photo">
@@ -397,61 +416,40 @@
           <figcaption><span lang="en">PCB design</span><span lang="id">Desain PCB</span></figcaption>
         </figure>
         <figure class="wide-photo">
-          <button type="button" class="zoom"><img src="foto%20activity/brida-innovation-2024.jpg" alt="BRIDA Innovation Week 2024" style="object-position:52% 50%" loading="lazy" width="1280" height="853"></button>
-          <figcaption>BRIDA Innovation Week 2024</figcaption>
+          <button type="button" class="zoom"><img src="foto%20activity/kri-2024.jpg" alt="KRI 2024, Universitas Tadulako" style="object-position:50% 52%" loading="lazy" width="1125" height="1500"></button>
+          <figcaption>KRI 2024, Universitas Tadulako</figcaption>
         </figure>
         </div>
       </div>
     </section>
 
-    <!-- ===== Ajakan kerja sama ===== -->
     <section class="hire">
-      <img src="foto%20activity/electrical-maintenance.jpg" alt="" width="960" height="1280" loading="lazy">
-      <div>
-        <h2><span lang="en">Open to full-time roles and engineering projects</span><span lang="id">Terbuka untuk kerja penuh waktu dan project teknik</span></h2>
-        <p class="big"><span lang="en">IoT devices, electrical maintenance, panel and solar power installation.</span><span lang="id">Perangkat IoT, maintenance kelistrikan, instalasi panel, dan tenaga surya.</span></p>
+      <div class="wrap">
+        <div>
+          <h2><span lang="en">Open to full-time roles and engineering projects</span><span lang="id">Terbuka untuk kerja penuh waktu dan project teknik</span></h2>
+          <p><span lang="en">IoT devices, electrical maintenance, panel and solar power installation.</span><span lang="id">Perangkat IoT, maintenance kelistrikan, instalasi panel, dan tenaga surya.</span></p>
+        </div>
         <p class="actions"><a class="btn solid" href="#kontak"><span lang="en">Contact me</span><span lang="id">Hubungi saya</span></a><a class="btn" href="#keahlian"><span lang="en">See my skills</span><span lang="id">Lihat keahlian</span></a></p>
       </div>
     </section>
 
-    <!-- ===== Keahlian ===== -->
-    <section id="keahlian" class="wrap side">
-      <h2><span lang="en">Skills</span><span lang="id">Keahlian</span></h2>
-      <dl class="skills">
-        <div>
-          <dt><span lang="en">Embedded and IoT</span><span lang="id">Embedded dan IoT</span></dt>
-          <dd><ul><li><span lang="en">Arduino and ESP32</span><span lang="id">Arduino dan ESP32</span></li><li>C/C++</li><li><span lang="en">RTOS and UART</span><span lang="id">RTOS dan UART</span></li><li><span lang="en">MQTT and LoRa</span><span lang="id">MQTT dan LoRa</span></li><li><span lang="en">Sensor integration</span><span lang="id">Integrasi sensor</span></li></ul></dd>
-          <dd class="used"><span class="sr"><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <button type="button" class="ref" data-open="linetracer"><span lang="en">Goods-sorting line tracer robot</span><span lang="id">Robot line tracer penyortir barang</span></button> <button type="button" class="ref" data-open="hydroponic"><span lang="en">Hydroponic nutrient control</span><span lang="id">Kontrol nutrisi hidroponik</span></button> <button type="button" class="ref" data-open="gas"><span lang="en">Gas leak detector</span><span lang="id">Pendeteksi kebocoran gas</span></button></dd>
-        </div>
-        <div>
-          <dt><span lang="en">Electrical and maintenance</span><span lang="id">Kelistrikan dan maintenance</span></dt>
-          <dd><ul><li><span lang="en">Preventive and corrective maintenance</span><span lang="id">Preventive dan corrective maintenance</span></li><li><span lang="en">Panel installation</span><span lang="id">Instalasi panel</span></li><li><span lang="en">Solar power installation</span><span lang="id">Instalasi tenaga surya</span></li><li>CCTV</li><li>Troubleshooting</li></ul></dd>
-          <dd class="used"><span class="sr"><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <span>PT Sharp Mapping, SSC Works, PT Ayodya Dialog Semesta</span></dd>
-        </div>
-        <div>
-          <dt><span lang="en">Instrumentation and control</span><span lang="id">Instrumentasi dan kontrol</span></dt>
-          <dd><ul><li><span lang="en">Electrical measuring instruments</span><span lang="id">Alat ukur listrik</span></li><li><span lang="en">Basic control systems</span><span lang="id">Sistem kontrol dasar</span></li><li>Fuzzy Logic</li></ul></dd>
-          <dd class="used"><span class="sr"><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <button type="button" class="ref" data-open="threephase"><span lang="en">Three-phase electrical monitoring</span><span lang="id">Monitoring listrik tiga fasa</span></button> <button type="button" class="ref" data-open="windtrainer"><span lang="en">Wind turbine trainer monitoring</span><span lang="id">Monitoring trainer PLTB</span></button> <button type="button" class="ref" data-open="aquarium"><span lang="en">Aquarium monitoring</span><span lang="id">Monitoring akuarium</span></button></dd>
-        </div>
-        <div>
-          <dt><span lang="en">Design and software</span><span lang="id">Desain dan software</span></dt>
-          <dd><ul><li><span lang="en">Analog and digital circuits</span><span lang="id">Rangkaian analog dan digital</span></li><li><span lang="en">PCB design</span><span lang="id">Desain PCB</span></li><li>AutoCAD</li><li><span lang="en">Basic Python</span><span lang="id">Python dasar</span></li></ul></dd>
-          <dd class="used"><span class="sr"><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <span>Wizzy Project</span></dd>
-        </div>
-        <div>
-          <dt><span lang="en">Construction safety (K3)</span><span lang="id">K3 Konstruksi</span></dt>
-          <dd><ul><li><span lang="en">Hazard identification</span><span lang="id">Identifikasi bahaya</span></li><li><span lang="en">Risk assessment</span><span lang="id">Penilaian risiko</span></li><li><span lang="en">SMK3 basics</span><span lang="id">Dasar SMK3</span></li></ul></dd>
-          <dd class="used"><span class="sr"><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <span><span lang="en">BNSP competency certificate</span><span lang="id">Sertifikat kompetensi BNSP</span></span></dd>
-        </div>
-      </dl>
+    <!-- ===== Keahlian: tombolnya menyaring project yang memakainya ===== -->
+    <section id="keahlian" class="wrap">
+      <div class="head">
+        <h2><span lang="en">Skills</span><span lang="id">Keahlian</span></h2>
+        <p><span lang="en">Press an underlined skill to see the projects that use it.</span><span lang="id">Tekan keahlian bergaris bawah untuk melihat project yang memakainya.</span></p>
+      </div>
+      <div class="skills">
+        <div class="block blue"><h3><span lang="en">Embedded and IoT</span><span lang="id">Embedded dan IoT</span></h3><ul class="chips"><li><button type="button" data-skill="arduino">Arduino</button></li><li>ESP32</li><li>C/C++</li><li>RTOS</li><li>UART</li><li>MQTT</li><li><button type="button" data-skill="lora">LoRa</button></li><li><button type="button" data-skill="sensor"><span lang="en">Sensor integration</span><span lang="id">Integrasi sensor</span></button></li></ul><p class="used"><span><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <button type="button" class="ref" data-open="linetracer"><span lang="en">Goods-sorting line tracer robot</span><span lang="id">Robot line tracer penyortir barang</span></button> <button type="button" class="ref" data-open="hydroponic"><span lang="en">Hydroponic nutrient control</span><span lang="id">Kontrol nutrisi hidroponik</span></button> <button type="button" class="ref" data-open="gas"><span lang="en">Gas leak detector</span><span lang="id">Pendeteksi kebocoran gas</span></button></p></div><div class="block gold"><h3><span lang="en">Electrical and maintenance</span><span lang="id">Kelistrikan dan maintenance</span></h3><ul class="chips"><li>Preventive maintenance</li><li>Corrective maintenance</li><li><span lang="en">Panel installation</span><span lang="id">Instalasi panel</span></li><li><button type="button" data-skill="surya"><span lang="en">Solar power installation</span><span lang="id">Instalasi tenaga surya</span></button></li><li>CCTV</li><li>Troubleshooting</li></ul><p class="used"><span><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <span>PT&nbsp;Sharp&nbsp;Mapping, SSC&nbsp;Works, PT&nbsp;Ayodya Dialog Semesta</span></p></div><div class="block "><h3><span lang="en">Instrumentation and control</span><span lang="id">Instrumentasi dan kontrol</span></h3><ul class="chips"><li><button type="button" data-skill="pengukuran"><span lang="en">Electrical measuring instruments</span><span lang="id">Alat ukur listrik</span></button></li><li><span lang="en">Basic control systems</span><span lang="id">Sistem kontrol dasar</span></li><li><button type="button" data-skill="fuzzy">Fuzzy Logic</button></li></ul><p class="used"><span><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <button type="button" class="ref" data-open="threephase"><span lang="en">Three-phase electrical monitoring</span><span lang="id">Monitoring listrik tiga fasa</span></button> <button type="button" class="ref" data-open="windtrainer"><span lang="en">Wind turbine trainer monitoring</span><span lang="id">Monitoring trainer PLTB</span></button> <button type="button" class="ref" data-open="aquarium"><span lang="en">Aquarium monitoring</span><span lang="id">Monitoring akuarium</span></button></p></div><div class="block orange"><h3><span lang="en">Design and software</span><span lang="id">Desain dan software</span></h3><ul class="chips"><li><span lang="en">Analog and digital circuits</span><span lang="id">Rangkaian analog dan digital</span></li><li><span lang="en">PCB design</span><span lang="id">Desain PCB</span></li><li>AutoCAD</li><li><span lang="en">Basic Python</span><span lang="id">Python dasar</span></li></ul><p class="used"><span><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <span>Wizzy Project (freelance)</span></p></div><div class="block deep"><h3><span lang="en">Construction safety (K3)</span><span lang="id">K3 Konstruksi</span></h3><ul class="chips"><li><span lang="en">Hazard identification</span><span lang="id">Identifikasi bahaya</span></li><li><span lang="en">Risk assessment</span><span lang="id">Penilaian risiko</span></li><li><span lang="en">SMK3 basics</span><span lang="id">Dasar SMK3</span></li></ul><p class="used"><span><span lang="en">Used in</span><span lang="id">Dipakai di</span></span> <span><span lang="en">BNSP competency certificate</span><span lang="id">Sertifikat kompetensi BNSP</span></span></p></div>
+      </div>
     </section>
 
     <!-- ===== Pendidikan dan organisasi ===== -->
-    <section id="pendidikan" class="grey">
-      <div class="wrap study">
-        <div class="side">
-          <h2><span lang="en">Education</span><span lang="id">Pendidikan</span></h2>
-          <article class="entry">
+    <section id="pendidikan" class="band soft">
+      <div class="wrap">
+        <h2><span lang="en">Education</span><span lang="id">Pendidikan</span></h2>
+        <div class="entries two">
+          <article class="block entry">
             <p class="when">2020 – 2025</p>
             <div>
               <h3>Universitas Tadulako</h3>
@@ -461,8 +459,7 @@
               <li><span lang="en">First author of a paper in Foristek, 2025 (SINTA 5).</span><span lang="id">Penulis pertama jurnal di Foristek, 2025 (SINTA 5).</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when">2017 – 2020</p>
             <div>
               <h3>SMKN 3 Palu</h3>
@@ -474,9 +471,9 @@
             </div>
           </article>
         </div>
-        <div class="side">
-          <h2><span lang="en">Campus roles</span><span lang="id">Organisasi</span></h2>
-          <article class="entry">
+        <h2><span lang="en">Campus roles</span><span lang="id">Organisasi kampus</span></h2>
+        <div class="entries">
+          <article class="block entry">
             <p class="when">2024</p>
             <div>
               <h3>Himpunan Mahasiswa Elektro</h3>
@@ -487,8 +484,7 @@
               <li><span lang="en">Supported students in developing their interests and talents.</span><span lang="id">Mendukung pengembangan minat dan bakat mahasiswa.</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when">2023</p>
             <div>
               <h3>Robotech Tadulako</h3>
@@ -499,8 +495,7 @@
               <li><span lang="en">Took the team to the national robotics competition in Semarang.</span><span lang="id">Membawa tim bertanding pada kompetisi robotika tingkat nasional di Semarang.</span></li>
               </ul>
             </div>
-          </article>
-          <article class="entry">
+          </article><article class="block entry">
             <p class="when">2022 – 2023</p>
             <div>
               <h3><span lang="en">Microcontroller and Microprocessor Laboratory</span><span lang="id">Laboratorium Mikrokontroler dan Mikroprosesor</span></h3>
@@ -517,17 +512,18 @@
     </section>
 
     <!-- ===== Prestasi ===== -->
-    <section id="prestasi" class="wrap side">
+    <section id="prestasi" class="wrap">
       <h2><span lang="en">Awards</span><span lang="id">Prestasi</span></h2>
-      <dl class="years">
+      <div class="awards">
+        <dl class="years">
         <div><dt>2024</dt><dd><span lang="en">2nd place, Appropriate Technology Innovation Competition (automation), Central Sulawesi</span><span lang="id">Juara 2 Lomba Inovasi Teknologi Tepat Guna Berbasis Otomasi, Sulawesi Tengah</span></dd></div>
         <div><dt>2023</dt><dd><span lang="en">Team leader, wheeled soccer robot, Indonesian Robot Contest (KRI)</span><span lang="id">Ketua tim robot sepak bola beroda, Kontes Robot Indonesia (KRI)</span></dd></div>
         <div><dt>2022</dt><dd><span lang="en">1st place, university student category, Palu Robot Contest</span><span lang="id">Juara 1 tingkat mahasiswa, Palu Robot Contest</span></dd></div>
       </dl>
-      <div class="gallery three">
+        <div class="gallery three">
         <figure>
-          <button type="button" class="zoom"><img src="foto%20activity/kri-2024.jpg" alt="KRI 2024, Universitas Tadulako" style="object-position:50% 62%" loading="lazy" width="1125" height="1500"></button>
-          <figcaption>KRI 2024, Universitas Tadulako</figcaption>
+          <button type="button" class="zoom"><img src="foto%20activity/brida-innovation-2024.jpg" alt="2nd place, BRIDA Innovation Week 2024" style="object-position:50% 60%" loading="lazy" width="1280" height="853"></button>
+          <figcaption><span lang="en">2nd place, BRIDA Innovation Week 2024</span><span lang="id">Juara 2, BRIDA Innovation Week 2024</span></figcaption>
         </figure>
         <figure>
           <button type="button" class="zoom"><img src="foto%20activity/kri-nasional-2023.jpg" alt="National KRI 2023, Semarang" style="object-position:45% 50%" loading="lazy" width="1280" height="720"></button>
@@ -538,33 +534,32 @@
           <figcaption>Palu Robot Contest 2022</figcaption>
         </figure>
       </div>
+      </div>
     </section>
 
     <!-- ===== Sertifikat ===== -->
-    <section id="sertifikat" class="grey">
-      <div class="wrap side certs">
-        <h2><span lang="en">Certificates</span><span lang="id">Sertifikat</span></h2>
-        <div class="main-cert">
-          <button type="button" class="zoom"><img src="sertifikat/skk-k3.jpg" alt="SKK Ahli Muda K3 Konstruksi, BNSP" loading="lazy"><span class="cap"><b><span lang="en">Associate Expert in Construction K3 (Fresh Graduate)</span><span lang="id">SKK Ahli Muda K3 Konstruksi (Fresh Graduate)</span></b></span></button>
+    <section id="sertifikat" class="wrap certs">
+      <h2><span lang="en">Certificates</span><span lang="id">Sertifikat</span></h2>
+      <div class="main-cert block gold">
+          <button type="button" class="zoom"><img src="sertifikat/skk-k3.jpg" alt="SKK Ahli Muda K3 Konstruksi, BNSP" loading="lazy" width="1118" height="1582"><span class="cap"><b><span lang="en">Associate Expert in Construction K3 (Fresh Graduate)</span><span lang="id">SKK Ahli Muda K3 Konstruksi (Fresh Graduate)</span></b></span></button>
           <div>
             <h3><span lang="en">Associate Expert in Construction Safety (K3)</span><span lang="id">SKK Ahli Muda K3 Konstruksi</span></h3>
             <p><span lang="en">Fresh Graduate level, 2026. National competency certificate issued by BNSP through LSP Gataki Konstruksi Mandiri.</span><span lang="id">Jenjang Fresh Graduate, 2026. Sertifikat kompetensi nasional dari BNSP melalui LSP Gataki Konstruksi Mandiri.</span></p>
             <p class="rights"><span lang="en">Certificate © BNSP. Held by Wisnu Rahmat Dwi Putra and shown for portfolio use only. Do not copy or reuse.</span><span lang="id">Sertifikat © BNSP. Dimiliki Wisnu Rahmat Dwi Putra dan ditampilkan hanya untuk portofolio. Dilarang menyalin atau menggunakan ulang.</span></p>
           </div>
         </div>
-        <ul>
-          <li><button type="button" class="zoom"><img src="sertifikat/maintenance.jpg" alt="" loading="lazy"><span class="cap"><b><span lang="en">Ministry Internship Batch 2, General Maintenance</span><span lang="id">Magang Kementerian Batch 2, Maintenance Umum</span></b><span>Kemnaker, SSC Works, 2026</span></span></button></li>
-          <li><button type="button" class="zoom"><img src="sertifikat/python.jpg" alt="" loading="lazy"><span class="cap"><b><span lang="en">Getting Started with Python</span><span lang="id">Memulai Pemrograman dengan Python</span></b><span>Dicoding Indonesia, 2026</span></span></button></li>
-          <li><button type="button" class="zoom"><img src="sertifikat/amati.jpg" alt="" loading="lazy"><span class="cap"><b><span lang="en">Certified internship, Wallacea Project</span><span lang="id">Magang Bersertifikat, Wallacea Project</span></b><span>PT Agraria Indonesia Berdaya, 2024</span></span></button></li>
-          <li><button type="button" class="zoom"><img src="sertifikat/iot-msib.jpg" alt="" loading="lazy"><span class="cap"><b><span lang="en">IoT Engineer Camp, MSIB Batch 3</span><span lang="id">IoT Engineer Camp, MSIB Angkatan 3</span></b><span>Indobot Academy, 2022</span></span></button></li>
-          <li><button type="button" class="zoom"><img src="sertifikat/sharp.jpg" alt="" loading="lazy"><span class="cap"><b><span lang="en">Audio Video Training</span><span lang="id">Pelatihan Audio Video</span></b><span>PT Sharp Electronics Indonesia, 2020</span></span></button></li>
+      <ul>
+          <li><button type="button" class="zoom"><img src="sertifikat/maintenance.jpg" alt="" loading="lazy" width="1500" height="1061"><span class="cap"><b><span lang="en">Ministry Internship Batch 2, General Maintenance</span><span lang="id">Magang Kementerian Batch 2, Maintenance Umum</span></b><span>Kemnaker, SSC Works, 2026</span></span></button></li>
+          <li><button type="button" class="zoom"><img src="sertifikat/python.jpg" alt="" loading="lazy" width="1500" height="1061"><span class="cap"><b><span lang="en">Getting Started with Python</span><span lang="id">Memulai Pemrograman dengan Python</span></b><span>Dicoding Indonesia, 2026</span></span></button></li>
+          <li><button type="button" class="zoom"><img src="sertifikat/amati.jpg" alt="" loading="lazy" width="1500" height="1061"><span class="cap"><b><span lang="en">Certified internship, Wallacea Project</span><span lang="id">Magang Bersertifikat, Wallacea Project</span></b><span>PT Agraria Indonesia Berdaya, 2024</span></span></button></li>
+          <li><button type="button" class="zoom"><img src="sertifikat/iot-msib.jpg" alt="" loading="lazy" width="1500" height="1060"><span class="cap"><b><span lang="en">IoT Engineer Camp, MSIB Batch 3</span><span lang="id">IoT Engineer Camp, MSIB Angkatan 3</span></b><span>Indobot Academy, 2022</span></span></button></li>
+          <li><button type="button" class="zoom"><img src="sertifikat/sharp.jpg" alt="" loading="lazy" width="1159" height="1500"><span class="cap"><b><span lang="en">Audio Video Training</span><span lang="id">Pelatihan Audio Video</span></b><span>PT Sharp Electronics Indonesia, 2020</span></span></button></li>
         </ul>
-      </div>
     </section>
 
     <!-- ===== Kontak ===== -->
-    <section id="kontak" class="contact">
-      <div class="wrap">
+    <section id="kontak" class="photo-bg contact-bg">
+      <div class="wrap contact">
         <div>
           <h2><span lang="en">Contact</span><span lang="id">Kontak</span></h2>
           <p class="big"><span lang="en">Have a vacancy or a project? Email or WhatsApp is the quickest way to reach me.</span><span lang="id">Ada lowongan atau project? Cara tercepat menghubungi saya lewat email atau WhatsApp.</span></p>
@@ -580,7 +575,13 @@
             <a class="btn" href="wisnu-rahmat.vcf" download><span lang="en">Save contact</span><span lang="id">Simpan kontak</span></a>
           </p>
         </div>
-        <form id="contactForm">
+        <form id="contactForm" class="glass">
+          <fieldset class="purpose">
+            <legend><span lang="en">What is it about?</span><span lang="id">Keperluan</span></legend>
+            <label><input type="radio" name="purpose" value="job" checked><span><span lang="en">Job vacancy</span><span lang="id">Lowongan kerja</span></span></label>
+            <label><input type="radio" name="purpose" value="project"><span>Project</span></label>
+            <label><input type="radio" name="purpose" value="question"><span><span lang="en">Question</span><span lang="id">Pertanyaan</span></span></label>
+          </fieldset>
           <label for="name"><span lang="en">Name</span><span lang="id">Nama</span></label>
           <input id="name" name="name" autocomplete="name" required>
           <label for="company"><span lang="en">Company (optional)</span><span lang="id">Perusahaan (opsional)</span></label>
@@ -589,6 +590,10 @@
           <textarea id="message" name="message" rows="5" required></textarea>
           <button type="submit" class="btn solid"><span lang="en">Send via WhatsApp</span><span lang="id">Kirim via WhatsApp</span></button>
         </form>
+        <div class="place glass">
+          <p><span class="label"><span lang="en">Location</span><span lang="id">Lokasi</span></span><b>Jakarta, Indonesia</b></p>
+          <svg class="dots" viewBox="0 0 1180 430" role="img" aria-label="Map of Indonesia with a pin on Jakarta" data-label-id="Peta Indonesia dengan penanda di Jakarta"><path d="M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M35 55h0M45 55h0M55 55h0M65 55h0M75 55h0M85 55h0M95 55h0M525 55h0M535 55h0M545 55h0M555 55h0M565 55h0M575 55h0M45 65h0M55 65h0M65 65h0M75 65h0M85 65h0M95 65h0M105 65h0M525 65h0M535 65h0M545 65h0M555 65h0M565 65h0M575 65h0M55 75h0M65 75h0M75 75h0M85 75h0M95 75h0M105 75h0M115 75h0M525 75h0M535 75h0M545 75h0M555 75h0M565 75h0M575 75h0M65 85h0M75 85h0M85 85h0M95 85h0M105 85h0M115 85h0M125 85h0M135 85h0M515 85h0M525 85h0M535 85h0M545 85h0M555 85h0M565 85h0M575 85h0M75 95h0M85 95h0M95 95h0M105 95h0M115 95h0M125 95h0M135 95h0M145 95h0M515 95h0M525 95h0M535 95h0M545 95h0M555 95h0M565 95h0M575 95h0M585 95h0M85 105h0M95 105h0M105 105h0M115 105h0M125 105h0M135 105h0M145 105h0M155 105h0M165 105h0M505 105h0M515 105h0M525 105h0M535 105h0M545 105h0M555 105h0M565 105h0M575 105h0M585 105h0M835 105h0M95 115h0M105 115h0M115 115h0M125 115h0M135 115h0M145 115h0M155 115h0M165 115h0M175 115h0M365 115h0M375 115h0M505 115h0M515 115h0M525 115h0M535 115h0M545 115h0M555 115h0M565 115h0M575 115h0M585 115h0M595 115h0M825 115h0M835 115h0M65 125h0M105 125h0M115 125h0M125 125h0M135 125h0M145 125h0M155 125h0M165 125h0M175 125h0M185 125h0M365 125h0M375 125h0M385 125h0M445 125h0M455 125h0M465 125h0M475 125h0M485 125h0M495 125h0M505 125h0M515 125h0M525 125h0M535 125h0M545 125h0M555 125h0M565 125h0M575 125h0M585 125h0M595 125h0M605 125h0M655 125h0M745 125h0M755 125h0M825 125h0M835 125h0M845 125h0M855 125h0M75 135h0M105 135h0M115 135h0M125 135h0M135 135h0M145 135h0M155 135h0M165 135h0M175 135h0M185 135h0M195 135h0M365 135h0M375 135h0M385 135h0M395 135h0M405 135h0M415 135h0M425 135h0M435 135h0M445 135h0M455 135h0M465 135h0M475 135h0M485 135h0M495 135h0M505 135h0M515 135h0M525 135h0M535 135h0M545 135h0M555 135h0M565 135h0M575 135h0M585 135h0M595 135h0M605 135h0M645 135h0M655 135h0M665 135h0M675 135h0M685 135h0M695 135h0M705 135h0M715 135h0M725 135h0M735 135h0M745 135h0M755 135h0M825 135h0M835 135h0M845 135h0M85 145h0M115 145h0M125 145h0M135 145h0M145 145h0M155 145h0M165 145h0M175 145h0M185 145h0M195 145h0M205 145h0M355 145h0M365 145h0M375 145h0M385 145h0M395 145h0M405 145h0M415 145h0M425 145h0M435 145h0M445 145h0M455 145h0M465 145h0M475 145h0M485 145h0M495 145h0M505 145h0M515 145h0M525 145h0M535 145h0M545 145h0M555 145h0M565 145h0M575 145h0M585 145h0M635 145h0M645 145h0M655 145h0M665 145h0M675 145h0M685 145h0M695 145h0M705 145h0M715 145h0M725 145h0M735 145h0M745 145h0M755 145h0M825 145h0M835 145h0M845 145h0M115 155h0M125 155h0M135 155h0M145 155h0M155 155h0M165 155h0M175 155h0M185 155h0M195 155h0M205 155h0M215 155h0M365 155h0M375 155h0M385 155h0M395 155h0M405 155h0M415 155h0M425 155h0M435 155h0M445 155h0M455 155h0M465 155h0M475 155h0M485 155h0M495 155h0M505 155h0M515 155h0M525 155h0M535 155h0M545 155h0M555 155h0M565 155h0M575 155h0M635 155h0M645 155h0M825 155h0M835 155h0M125 165h0M135 165h0M145 165h0M155 165h0M165 165h0M175 165h0M185 165h0M195 165h0M205 165h0M215 165h0M225 165h0M365 165h0M375 165h0M385 165h0M395 165h0M405 165h0M415 165h0M425 165h0M435 165h0M445 165h0M455 165h0M465 165h0M475 165h0M485 165h0M495 165h0M505 165h0M515 165h0M525 165h0M535 165h0M545 165h0M555 165h0M565 165h0M575 165h0M635 165h0M835 165h0M135 175h0M145 175h0M155 175h0M165 175h0M175 175h0M185 175h0M195 175h0M205 175h0M215 175h0M225 175h0M375 175h0M385 175h0M395 175h0M405 175h0M415 175h0M425 175h0M435 175h0M445 175h0M455 175h0M465 175h0M475 175h0M485 175h0M495 175h0M505 175h0M515 175h0M525 175h0M535 175h0M545 175h0M555 175h0M565 175h0M575 175h0M625 175h0M635 175h0M715 175h0M835 175h0M845 175h0M915 175h0M925 175h0M935 175h0M945 175h0M955 175h0M965 175h0M975 175h0M105 185h0M145 185h0M155 185h0M165 185h0M175 185h0M185 185h0M195 185h0M205 185h0M215 185h0M225 185h0M235 185h0M245 185h0M375 185h0M385 185h0M395 185h0M405 185h0M415 185h0M425 185h0M435 185h0M445 185h0M455 185h0M465 185h0M475 185h0M485 185h0M495 185h0M505 185h0M515 185h0M525 185h0M535 185h0M545 185h0M555 185h0M565 185h0M625 185h0M635 185h0M645 185h0M665 185h0M675 185h0M685 185h0M695 185h0M705 185h0M715 185h0M915 185h0M925 185h0M935 185h0M945 185h0M955 185h0M965 185h0M975 185h0M985 185h0M1035 185h0M1045 185h0M105 195h0M115 195h0M145 195h0M155 195h0M165 195h0M175 195h0M185 195h0M195 195h0M205 195h0M215 195h0M225 195h0M235 195h0M245 195h0M385 195h0M395 195h0M405 195h0M415 195h0M425 195h0M435 195h0M445 195h0M455 195h0M465 195h0M475 195h0M485 195h0M495 195h0M505 195h0M515 195h0M525 195h0M535 195h0M545 195h0M555 195h0M615 195h0M625 195h0M635 195h0M645 195h0M655 195h0M665 195h0M675 195h0M685 195h0M695 195h0M705 195h0M925 195h0M935 195h0M945 195h0M955 195h0M965 195h0M975 195h0M985 195h0M1085 195h0M155 205h0M165 205h0M175 205h0M185 205h0M195 205h0M205 205h0M215 205h0M225 205h0M235 205h0M245 205h0M255 205h0M265 205h0M275 205h0M285 205h0M385 205h0M395 205h0M405 205h0M415 205h0M425 205h0M435 205h0M445 205h0M455 205h0M465 205h0M475 205h0M485 205h0M495 205h0M505 205h0M515 205h0M525 205h0M535 205h0M545 205h0M615 205h0M625 205h0M635 205h0M645 205h0M655 205h0M665 205h0M675 205h0M935 205h0M945 205h0M955 205h0M965 205h0M975 205h0M985 205h0M1025 205h0M1035 205h0M1045 205h0M1055 205h0M1075 205h0M1085 205h0M1095 205h0M1105 205h0M155 215h0M165 215h0M175 215h0M185 215h0M195 215h0M205 215h0M215 215h0M225 215h0M235 215h0M245 215h0M255 215h0M275 215h0M285 215h0M295 215h0M385 215h0M395 215h0M405 215h0M415 215h0M425 215h0M435 215h0M445 215h0M455 215h0M465 215h0M475 215h0M485 215h0M495 215h0M505 215h0M515 215h0M525 215h0M535 215h0M545 215h0M615 215h0M625 215h0M635 215h0M645 215h0M655 215h0M665 215h0M675 215h0M935 215h0M945 215h0M955 215h0M965 215h0M975 215h0M985 215h0M995 215h0M1055 215h0M1065 215h0M1075 215h0M1085 215h0M1095 215h0M1105 215h0M1115 215h0M1125 215h0M1135 215h0M165 225h0M175 225h0M185 225h0M195 225h0M205 225h0M215 225h0M225 225h0M235 225h0M245 225h0M255 225h0M265 225h0M275 225h0M285 225h0M295 225h0M325 225h0M335 225h0M345 225h0M395 225h0M405 225h0M415 225h0M425 225h0M435 225h0M445 225h0M455 225h0M465 225h0M475 225h0M485 225h0M495 225h0M505 225h0M515 225h0M525 225h0M535 225h0M545 225h0M605 225h0M615 225h0M625 225h0M635 225h0M645 225h0M655 225h0M665 225h0M675 225h0M685 225h0M945 225h0M955 225h0M965 225h0M975 225h0M985 225h0M995 225h0M1045 225h0M1055 225h0M1065 225h0M1075 225h0M1085 225h0M1095 225h0M1105 225h0M1115 225h0M1125 225h0M1135 225h0M1145 225h0M1155 225h0M175 235h0M185 235h0M195 235h0M205 235h0M215 235h0M225 235h0M235 235h0M245 235h0M255 235h0M265 235h0M275 235h0M285 235h0M295 235h0M305 235h0M325 235h0M335 235h0M395 235h0M405 235h0M415 235h0M425 235h0M435 235h0M445 235h0M455 235h0M465 235h0M475 235h0M485 235h0M495 235h0M505 235h0M515 235h0M525 235h0M535 235h0M545 235h0M605 235h0M615 235h0M625 235h0M635 235h0M645 235h0M665 235h0M675 235h0M685 235h0M845 235h0M855 235h0M865 235h0M875 235h0M885 235h0M895 235h0M955 235h0M965 235h0M975 235h0M985 235h0M995 235h0M1005 235h0M1025 235h0M1035 235h0M1045 235h0M1055 235h0M1065 235h0M1075 235h0M1085 235h0M1095 235h0M1105 235h0M1115 235h0M1125 235h0M1135 235h0M1145 235h0M1155 235h0M185 245h0M195 245h0M205 245h0M215 245h0M225 245h0M235 245h0M245 245h0M255 245h0M265 245h0M275 245h0M285 245h0M425 245h0M435 245h0M445 245h0M475 245h0M485 245h0M495 245h0M505 245h0M515 245h0M525 245h0M535 245h0M605 245h0M615 245h0M625 245h0M635 245h0M645 245h0M665 245h0M675 245h0M685 245h0M695 245h0M795 245h0M805 245h0M815 245h0M835 245h0M845 245h0M855 245h0M865 245h0M875 245h0M885 245h0M895 245h0M905 245h0M955 245h0M965 245h0M975 245h0M985 245h0M995 245h0M1005 245h0M1015 245h0M1025 245h0M1035 245h0M1045 245h0M1055 245h0M1065 245h0M1075 245h0M1085 245h0M1095 245h0M1105 245h0M1115 245h0M1125 245h0M1135 245h0M1145 245h0M1155 245h0M195 255h0M205 255h0M215 255h0M225 255h0M235 255h0M245 255h0M255 255h0M265 255h0M275 255h0M285 255h0M505 255h0M515 255h0M525 255h0M535 255h0M625 255h0M635 255h0M645 255h0M675 255h0M685 255h0M695 255h0M805 255h0M815 255h0M895 255h0M905 255h0M955 255h0M965 255h0M975 255h0M985 255h0M995 255h0M1005 255h0M1015 255h0M1025 255h0M1035 255h0M1045 255h0M1055 255h0M1065 255h0M1075 255h0M1085 255h0M1095 255h0M1105 255h0M1115 255h0M1125 255h0M1135 255h0M1145 255h0M1155 255h0M205 265h0M215 265h0M225 265h0M235 265h0M245 265h0M255 265h0M265 265h0M275 265h0M505 265h0M625 265h0M635 265h0M645 265h0M675 265h0M685 265h0M695 265h0M955 265h0M995 265h0M1005 265h0M1015 265h0M1025 265h0M1035 265h0M1045 265h0M1055 265h0M1065 265h0M1075 265h0M1085 265h0M1095 265h0M1105 265h0M1115 265h0M1125 265h0M1135 265h0M1145 265h0M1155 265h0M215 275h0M225 275h0M235 275h0M245 275h0M255 275h0M265 275h0M275 275h0M625 275h0M635 275h0M645 275h0M675 275h0M685 275h0M705 275h0M715 275h0M1025 275h0M1035 275h0M1045 275h0M1055 275h0M1065 275h0M1075 275h0M1085 275h0M1095 275h0M1105 275h0M1115 275h0M1125 275h0M1135 275h0M1145 275h0M1155 275h0M225 285h0M235 285h0M245 285h0M255 285h0M265 285h0M275 285h0M625 285h0M635 285h0M645 285h0M705 285h0M715 285h0M1065 285h0M1075 285h0M1085 285h0M1095 285h0M1105 285h0M1115 285h0M1125 285h0M1135 285h0M1145 285h0M1155 285h0M235 295h0M245 295h0M255 295h0M265 295h0M275 295h0M625 295h0M635 295h0M645 295h0M705 295h0M715 295h0M1075 295h0M1085 295h0M1095 295h0M1105 295h0M1115 295h0M1125 295h0M1135 295h0M1145 295h0M1155 295h0M245 305h0M255 305h0M265 305h0M275 305h0M285 305h0M995 305h0M1005 305h0M1095 305h0M1105 305h0M1115 305h0M1125 305h0M1135 305h0M1145 305h0M1155 305h0M275 315h0M285 315h0M295 315h0M305 315h0M315 315h0M325 315h0M335 315h0M345 315h0M985 315h0M995 315h0M1095 315h0M1105 315h0M1115 315h0M1125 315h0M1135 315h0M1145 315h0M1155 315h0M265 325h0M275 325h0M285 325h0M295 325h0M305 325h0M315 325h0M325 325h0M335 325h0M345 325h0M405 325h0M415 325h0M425 325h0M985 325h0M995 325h0M1105 325h0M1115 325h0M1125 325h0M1135 325h0M1145 325h0M1155 325h0M275 335h0M285 335h0M295 335h0M305 335h0M315 335h0M325 335h0M335 335h0M345 335h0M355 335h0M365 335h0M375 335h0M385 335h0M395 335h0M405 335h0M415 335h0M425 335h0M435 335h0M445 335h0M455 335h0M465 335h0M475 335h0M485 335h0M1105 335h0M1115 335h0M1125 335h0M1135 335h0M1145 335h0M1155 335h0M295 345h0M305 345h0M315 345h0M325 345h0M335 345h0M345 345h0M355 345h0M365 345h0M375 345h0M385 345h0M395 345h0M405 345h0M415 345h0M425 345h0M435 345h0M445 345h0M455 345h0M915 345h0M925 345h0M1105 345h0M1115 345h0M1125 345h0M1135 345h0M1145 345h0M1155 345h0M355 355h0M365 355h0M375 355h0M385 355h0M395 355h0M405 355h0M415 355h0M425 355h0M435 355h0M445 355h0M455 355h0M465 355h0M475 355h0M485 355h0M495 355h0M915 355h0M925 355h0M1095 355h0M1105 355h0M1115 355h0M1125 355h0M1135 355h0M1145 355h0M1155 355h0M395 365h0M405 365h0M415 365h0M425 365h0M435 365h0M445 365h0M455 365h0M465 365h0M475 365h0M485 365h0M495 365h0M505 365h0M515 365h0M525 365h0M545 365h0M585 365h0M595 365h0M695 365h0M705 365h0M745 365h0M755 365h0M765 365h0M1085 365h0M1095 365h0M1105 365h0M1115 365h0M1125 365h0M1135 365h0M1145 365h0M1155 365h0M475 375h0M485 375h0M495 375h0M505 375h0M515 375h0M525 375h0M535 375h0M545 375h0M555 375h0M565 375h0M575 375h0M585 375h0M595 375h0M605 375h0M615 375h0M635 375h0M645 375h0M655 375h0M665 375h0M675 375h0M685 375h0M695 375h0M705 375h0M1145 375h0M1155 375h0M545 385h0M555 385h0M565 385h0M575 385h0M585 385h0M595 385h0M655 385h0M665 385h0M1155 385h0M615 395h0M625 395h0M635 395h0M745 395h0M755 395h0M765 395h0M615 405h0M625 405h0M635 405h0M645 405h0M655 405h0M735 405h0M745 405h0M755 405h0M635 415h0M645 415h0M725 415h0M735 415h0M745 415h0"/><g transform="translate(306 315)"><circle class="ring" r="16"/><path class="pin" d="M0 0C-7-17-23-25-23-43a23 23 0 1 1 46 0C23-25 7-17 0 0Z"/><circle class="eye" cy="-43" r="8"/></g></svg>
+        </div>
       </div>
     </section>
   </main>
@@ -599,19 +604,18 @@
 
   <footer>
     <div class="wrap">
-      <p><b>Wisnu Rahmat Dwi Putra</b><br>© 2026–2027</p>
+      <p>© 2026–2027 Wisnu Rahmat Dwi Putra</p>
       <nav aria-label="Footer" data-label-id="Kaki halaman">
+        <a href="#profil"><span lang="en">Profile</span><span lang="id">Profil</span></a>
         <a href="#pengalaman"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a>
-        <a href="#tugas-akhir"><span lang="en">Final project</span><span lang="id">Tugas akhir</span></a>
         <a href="#project"><span lang="en">Projects</span><span lang="id">Project</span></a>
         <a href="#lapangan"><span lang="en">Field work</span><span lang="id">Lapangan</span></a>
         <a href="#keahlian"><span lang="en">Skills</span><span lang="id">Keahlian</span></a>
         <a href="#pendidikan"><span lang="en">Education</span><span lang="id">Pendidikan</span></a>
-        <a href="#prestasi"><span lang="en">Awards</span><span lang="id">Prestasi</span></a>
         <a href="#sertifikat"><span lang="en">Certificates</span><span lang="id">Sertifikat</span></a>
         <a href="#kontak"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
       </nav>
-      <p><a href="#top"><span lang="en">Back to top</span><span lang="id">Kembali ke atas</span></a></p>
+      <p><button type="button" data-share aria-haspopup="dialog"><span lang="en">Share</span><span lang="id">Bagikan</span></button></p>
     </div>
   </footer>
 
@@ -622,6 +626,7 @@
       <div>
         <h3 id="pdTitle"></h3>
         <p id="pdText"></p>
+        <ol id="pdStory"></ol>
         <dl id="pdFacts"></dl>
         <p class="actions" id="pdActions"></p>
         <div id="pdShots"></div>
@@ -643,6 +648,51 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=10"></script>
+  <button type="button" class="top" id="toTop" aria-label="Back to top" data-label-id="Kembali ke atas" hidden><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5"/></svg></button>
+
+  <dialog id="shareDialog" aria-labelledby="shareTitle">
+    <button type="button" class="close"><span lang="en">Close</span><span lang="id">Tutup</span></button>
+    <div class="share">
+      <img src="qr-portfolio.png" alt="QR Code to this portfolio" data-alt-id="QR Code menuju portofolio ini" width="984" height="984" loading="lazy">
+      <div>
+        <h2 id="shareTitle"><span lang="en">Share this portfolio</span><span lang="id">Bagikan portofolio</span></h2>
+        <p><span lang="en">Scan with a phone camera to open it, or print the QR Code on a business card or CV.</span><span lang="id">Pindai dengan kamera HP untuk membukanya, atau cetak QR Code ini di kartu nama atau CV.</span></p>
+        <p class="actions">
+          <button type="button" class="btn solid" id="shareCopy"><span lang="en">Copy link</span><span lang="id">Salin link</span></button>
+          <a class="btn" id="shareWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="qr-portfolio.png" download="qr-portfolio-wisnu-rahmat.png"><span lang="en">Download QR</span><span lang="id">Unduh QR</span></a>
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="briefDialog" aria-labelledby="briefTitle">
+    <button type="button" class="close"><span lang="en">Close</span><span lang="id">Tutup</span></button>
+    <div class="brief">
+      <h2 id="briefTitle"><span lang="en">30-second summary</span><span lang="id">Ringkasan 30 detik</span></h2>
+      <dl id="briefText">
+        <div><dt><span lang="en">Name</span><span lang="id">Nama</span></dt><dd>Wisnu Rahmat Dwi Putra</dd></div>
+        <div><dt><span lang="en">Now</span><span lang="id">Saat ini</span></dt><dd>Technical Support Engineer, PT Sharp Mapping</dd></div>
+        <div><dt><span lang="en">Based in</span><span lang="id">Lokasi</span></dt><dd>Jakarta, Indonesia</dd></div>
+        <div><dt><span lang="en">Education</span><span lang="id">Pendidikan</span></dt><dd><span lang="en">Bachelor of Electrical Engineering, Universitas Tadulako, 2025, GPA 3.37/4.00</span><span lang="id">S1 Teknik Elektro, Universitas Tadulako, 2025, IPK 3,37/4,00</span></dd></div>
+        <div><dt><span lang="en">Strengths</span><span lang="id">Keahlian utama</span></dt><dd><span lang="en">Arduino and ESP32, IoT (MQTT, LoRa), electrical maintenance, panel and solar power installation, CCTV</span><span lang="id">Arduino dan ESP32, IoT (MQTT, LoRa), maintenance kelistrikan, instalasi panel dan tenaga surya, CCTV</span></dd></div>
+        <div><dt><span lang="en">Certified</span><span lang="id">Sertifikasi</span></dt><dd><span lang="en">Construction Safety (K3), Fresh Graduate level, BNSP 2026</span><span lang="id">SKK Ahli Muda K3 Konstruksi, jenjang Fresh Graduate, BNSP 2026</span></dd></div>
+        <div><dt><span lang="en">Published</span><span lang="id">Publikasi</span></dt><dd><span lang="en">First author, Foristek Vol. 15 No. 1, 2025 (SINTA 5)</span><span lang="id">Penulis pertama, Foristek Vol. 15 No. 1, 2025 (SINTA 5)</span></dd></div>
+        <div><dt><span lang="en">Open to</span><span lang="id">Terbuka untuk</span></dt><dd><span lang="en">Full-time roles and engineering projects</span><span lang="id">Kerja penuh waktu dan project teknik</span></dd></div>
+        <div><dt><span lang="en">Contact</span><span lang="id">Kontak</span></dt><dd>wisnurahmatdwiputra@gmail.com, +62 821-9254-9690</dd></div>
+      </dl>
+      <p class="actions"><button type="button" class="btn solid" id="briefCopy"><span lang="en">Copy summary</span><span lang="id">Salin ringkasan</span></button><a class="btn" lang="en" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV%20English.pdf" target="_blank" rel="noopener">View CV</a><a class="btn" lang="id" href="Wisnu%20Rahmat%20Dwi%20Putra%202026%20CV.pdf" target="_blank" rel="noopener">Lihat CV</a></p>
+      <p class="sr" role="status" id="briefStatus"></p>
+    </div>
+  </dialog>
+
+  <dialog id="findDialog" aria-label="Search this site" data-label-id="Cari di situs ini">
+    <div class="find-top"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><input id="findInput" type="text" role="combobox" aria-expanded="true" aria-controls="findList" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Search" data-label-id="Cari" data-ph-en="Search projects and sections" data-ph-id="Cari project atau bagian">
+      <button type="button" class="close"><span lang="en">Close</span><span lang="id">Tutup</span></button></div>
+    <ul id="findList" role="listbox" aria-label="Results" data-label-id="Hasil"></ul>
+    <p class="none" id="findNone" hidden><span lang="en">Nothing found. Try another word.</span><span lang="id">Tidak ditemukan. Coba kata lain.</span></p>
+  </dialog>
+
+  <script src="script.js?v=43"></script>
 </body>
 </html>

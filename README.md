@@ -11,7 +11,11 @@ Electrical engineer in Jakarta, Indonesia. Embedded systems, IoT, electrical mai
 ## What you can try
 
 - **Line tracer robot simulation.** Choose a target and watch the robot scan, pick up and deliver the package. The arena and work sequence follow the [published paper](https://doi.org/10.54757/fs.v15i1.752).
-- **Eleven projects** with a filter and detail pop-ups. Each project has its own link, for example [`#project-hydroponic`](https://wisnurahmatdwiputra.github.io/portfolio/#project-hydroponic).
+- **30-second summary** for recruiters, ready to copy, and a **QR Code** to share the portfolio.
+- **Three case studies**: the line tracer robot, the Wizzy dashboard and the Altech_Store ordering website.
+- **Skills linked to projects.** Press a skill to see the projects that use it.
+- **Eleven projects** with a filter, search and detail pop-ups. Each project has its own link, for example [`#project-hydroponic`](https://wisnurahmatdwiputra.github.io/portfolio/#project-hydroponic).
+- **Quick search** with `Ctrl+K` or `/`, and **light and dark mode**.
 - **English and Indonesian**, for every text on the page.
 
 ## Structure
@@ -20,7 +24,7 @@ Electrical engineer in Jakarta, Indonesia. Embedded systems, IoT, electrical mai
 | --- | --- |
 | `index.html` | All content. Every text is written twice, `lang="en"` and `lang="id"`; the page shows one of them |
 | `style.css` | Colors, spacing and font in `:root` at the top, then one block per section in page order |
-| `script.js` | Language switch, project details, robot simulation, photo viewer and contact form |
+| `script.js` | Language and theme switch, project filter and details, quick search, robot simulation, experience tabs, photo viewer and contact form |
 | `404.html` | Page for wrong addresses |
 | `project/` | Project photos and screenshots |
 | `foto activity/` | Field work and competition photos |
@@ -36,7 +40,7 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages.
 3. Run `python tools/check_site.py`. GitHub runs the same check after every push.
 4. After editing `style.css` or `script.js`, raise the `?v=` number in `index.html` (and in `404.html` for the stylesheet) so visitors get the new file.
 
-To add project details, open `script.js`, find `PROJECT_DETAILS` and fill in the problem, role, components, test results, GitHub link or video link. Empty fields are not shown on the page.
+To add project details, open `script.js`, find `PROJECT_DETAILS` and fill in the case study (`story`), problem, role, components, test results, GitHub link or video link. Empty fields are not shown on the page.
 
 ## Contact
 
